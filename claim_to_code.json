@@ -1,0 +1,1874 @@
+{
+  "title": "Gut Microbiome and Metabolomic Signatures for Machine Learning-Based Prediction of COPD Exacerbation Risk Across Clinical Cohorts",
+  "scope": "Targets identify the implementing symbols. Checks reference independent inspections of measured inputs or saved analyses where applicable. An empty check list denotes implementation mapping only. See verification_report.json for execution scope.",
+  "claims": [
+    {
+      "id": "sources",
+      "location": "§4.1 pp13–14, p19, S5 p25",
+      "claim": "PRJNA562766 contains sequencing from two arms. MTBLS9119 and OMIX011501 identify different blood assays.",
+      "targets": [
+        {
+          "file": "code/cotam/resources.py",
+          "symbol": "audit_archive",
+          "lines": [
+            172,
+            184
+          ]
+        },
+        {
+          "file": "code/cotam/resources.py",
+          "symbol": "validate_json",
+          "lines": [
+            100,
+            113
+          ]
+        },
+        {
+          "file": "code/cotam/resources.py",
+          "symbol": "markers",
+          "lines": [
+            89,
+            97
+          ]
+        },
+        {
+          "file": "code/cotam/deposits.py",
+          "symbol": "sequence_inventory",
+          "lines": [
+            16,
+            50
+          ]
+        },
+        {
+          "file": "code/cotam/deposits.py",
+          "symbol": "load_serum",
+          "lines": [
+            68,
+            112
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::metadata",
+        "code/checks/archive_audit.py::check_inputs",
+        "code/checks/serum_audit.py::independent_data"
+      ],
+      "scope": "Official study content checked. Public assay and metadata crosswalks are separate from the unreleased analysis matrices."
+    },
+    {
+      "id": "labels",
+      "location": "§§4.1–4.2 lines 316–345, Fig 1, S4–S5",
+      "claim": "Keep disease status, frequent phenotype and 365-day event separate. Check unique participants, original QC and complete covariates.",
+      "targets": [
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "read_cohorts",
+          "lines": [
+            206,
+            217
+          ]
+        },
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "eligibility",
+          "lines": [
+            126,
+            149
+          ]
+        },
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "no_overlap",
+          "lines": [
+            94,
+            99
+          ]
+        },
+        {
+          "file": "code/cotam/intake.py",
+          "symbol": "denominators",
+          "lines": [
+            220,
+            238
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::metadata",
+        "code/checks/archive_audit.py::check_inputs"
+      ],
+      "scope": "Participant-level validation needs the linked clinical inputs.",
+      "engineering_choice": "One row per de-identified participant. IV requires COPD and at least 365 days even for an early event."
+    },
+    {
+      "id": "clinical",
+      "location": "§4.3 lines 353–361, Fig 5e–f,k, S4",
+      "claim": "Age, sex, pack-years, percent predicted FEV1, GOLD, BMI and ICS. Summarize continuous and categorical fields.",
+      "targets": [
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "describe_clinical",
+          "lines": [
+            152,
+            171
+          ]
+        },
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "load_arm",
+          "lines": [
+            174,
+            203
+          ]
+        },
+        {
+          "file": "code/cotam/intake.py",
+          "symbol": "sanitize_phenotypes",
+          "lines": [
+            282,
+            296
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Curated four-arm input only. The public path reports available covariate counts and omits C.",
+      "engineering_choice": "Binary sex and ICS, ordinal GOLD. Zero pack-years used for the descriptive never-smoker proxy."
+    },
+    {
+      "id": "filter",
+      "location": "§4.3, S6 p25, Figs 1c, 6g, 8b",
+      "claim": "Within-cohort detection of at least 10 percent. Taxonomic intersection across measuring arms. Candidate and retained widths in S6 are provenance only.",
+      "targets": [
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "prevalent",
+          "lines": [
+            30,
+            32
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "common_panels",
+          "lines": [
+            35,
+            56
+          ]
+        },
+        {
+          "file": "code/cotam/intake.py",
+          "symbol": "validate_crosswalk",
+          "lines": [
+            78,
+            98
+          ]
+        },
+        {
+          "file": "code/cotam/intake.py",
+          "symbol": "overlap",
+          "lines": [
+            178,
+            217
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::replay_transfer",
+        "code/checks/serum_audit.py::inspect_fold"
+      ],
+      "scope": "The published 612/389/344 to 298/176/152 counts are never imposed.",
+      "engineering_choice": "Use shared names for all measured panels and count positive measurements. Filtering excludes internal assessment rows."
+    },
+    {
+      "id": "missing",
+      "location": "§4.9 lines 456–459, S7 p25",
+      "claim": "Report feature missingness by panel and quantiles before KNN imputation. Test multiple imputation.",
+      "targets": [
+        {
+          "file": "code/cotam/intake.py",
+          "symbol": "missingness_by_assay",
+          "lines": [
+            118,
+            133
+          ]
+        },
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "Panel.missing",
+          "lines": [
+            38,
+            47
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "fill",
+          "lines": [
+            76,
+            86
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "multiple_fill",
+          "lines": [
+            59,
+            73
+          ]
+        },
+        {
+          "file": "code/cotam/study.py",
+          "symbol": "multiple_runs",
+          "lines": [
+            70,
+            85
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::check_inputs",
+        "code/checks/archive_audit.py::donor_means"
+      ],
+      "scope": "Assay type requires an explicit dictionary. Structural absence stays separate from cell missingness.",
+      "engineering_choice": "Five neighbours or five posterior draws with probability averaging. S5 governs arm availability over conflicting S7 cells."
+    },
+    {
+      "id": "geometry",
+      "location": "§4.4, §4.5 lines 370–376, Fig 7a–b",
+      "claim": "Close positive totals, replace zeros relative to each cohort minimum, log and center by row. Cost equals squared Euclidean distance on CLR coordinates.",
+      "targets": [
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "closure",
+          "lines": [
+            14,
+            20
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "clr",
+          "lines": [
+            23,
+            27
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "process_pair",
+          "lines": [
+            113,
+            138
+          ]
+        },
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "squared_distances",
+          "lines": [
+            34,
+            39
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/serum_audit.py::reference_logratios",
+        "code/checks/archive_audit.py::replay_transfer"
+      ],
+      "scope": "Target labels excluded. Within-cohort validation transforms fit on training data only.",
+      "engineering_choice": "Use one half of the minimum positive proportion. Standardize continuous coordinates after CLR for the learner, retain unscaled CLR for transport."
+    },
+    {
+      "id": "eq1",
+      "location": "Equation 1 p16, Fig 7b",
+      "claim": "Minimize sum(C * Pi) + gamma sum(Pi * (log(Pi) - 1)) with prescribed row and column masses. W is the minimized regularized objective.",
+      "targets": [
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "probability",
+          "lines": [
+            42,
+            45
+          ]
+        },
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "sinkhorn",
+          "lines": [
+            95,
+            136
+          ]
+        },
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "balance_dual",
+          "lines": [
+            48,
+            92
+          ]
+        },
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "solve_blocks",
+          "lines": [
+            160,
+            168
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_plan"
+      ],
+      "scope": "The stored transport plan reports the geometric cost, signed regularized value and marginal residual separately.",
+      "engineering_choice": "Log-domain scaling with warm starts and dual refinement. Fail on marginal residual above tolerance."
+    },
+    {
+      "id": "eq2",
+      "location": "Equation 2 p16, lines 379–387",
+      "claim": "Mean source loss plus lambda_M W_M plus lambda_E W_E plus eta times the block penalty. Search over models, marginals and fusion parameters.",
+      "targets": [
+        {
+          "file": "code/cotam/boost.py",
+          "symbol": "risk_objective",
+          "lines": [
+            19,
+            24
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "solve_stage",
+          "lines": [
+            124,
+            148
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "align",
+          "lines": [
+            151,
+            220
+          ]
+        },
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "update_marginals",
+          "lines": [
+            179,
+            198
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "tune",
+          "lines": [
+            78,
+            104
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_plan",
+        "code/checks/serum_audit.py::trace_risk"
+      ],
+      "scope": "Approximate alternating optimization. Exact optimizer and annealing policy were not disclosed.",
+      "engineering_choice": "Binary logistic loss. Start with uniform masses, tilt by residual difficulty and centered transport potentials. Keep the best penalized candidate. Inner risk improvements permit gamma decay. Select median winning inner gamma and retune masses on the full source."
+    },
+    {
+      "id": "learner",
+      "location": "§§4.5–4.6, Fig 7a,d, §4.10",
+      "claim": "Gradient-boosted trees with a blockwise group penalty and restricted step sizes.",
+      "targets": [
+        {
+          "file": "code/cotam/boost.py",
+          "symbol": "gradient",
+          "lines": [
+            27,
+            36
+          ]
+        },
+        {
+          "file": "code/cotam/boost.py",
+          "symbol": "tree_direction",
+          "lines": [
+            156,
+            179
+          ]
+        },
+        {
+          "file": "code/cotam/boost.py",
+          "symbol": "proximal_step",
+          "lines": [
+            39,
+            62
+          ]
+        },
+        {
+          "file": "code/cotam/boost.py",
+          "symbol": "boost",
+          "lines": [
+            182,
+            233
+          ]
+        },
+        {
+          "file": "code/cotam/boost.py",
+          "symbol": "Ensemble.penalty",
+          "lines": [
+            119,
+            120
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/serum_audit.py::reconstruct",
+        "code/checks/serum_audit.py::trace_risk",
+        "code/cotam/review.py::review_trees"
+      ],
+      "scope": "Autograd derivatives feed LightGBM regression trees. The trees are discrete.",
+      "engineering_choice": "Allocate squared stage coefficients by split gain share within each block. Sum block norms. Use bounded proximal Newton steps with loss backtracking. Fusion weights also bound the step to avoid tree invariance to positive rescaling."
+    },
+    {
+      "id": "eq3",
+      "location": "Equation 3 p16, lines 389–396",
+      "claim": "Weight M and E by softmax of negative W over learned positive temperature. Concatenate weighted blocks with clinical inputs at unit weight.",
+      "targets": [
+        {
+          "file": "code/cotam/transport.py",
+          "symbol": "simplex",
+          "lines": [
+            171,
+            176
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "fusion",
+          "lines": [
+            108,
+            121
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "supported",
+          "lines": [
+            63,
+            76
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "assemble",
+          "lines": [
+            79,
+            105
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_plan"
+      ],
+      "scope": "A sole shared omic panel receives unit weight. F is absent from the equation.",
+      "engineering_choice": "Temperature chosen by source validation. F is retained for descriptive analysis and compatible baselines. Absent source rows occupy standardized zeros and do not enter measured-panel costs."
+    },
+    {
+      "id": "selection",
+      "location": "§4.6 lines 397–405, Fig 6e, S1",
+      "claim": "100 fits on 80 percent subsamples. Keep features at frequency at least 0.70.",
+      "targets": [
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "subsamples",
+          "lines": [
+            111,
+            136
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "stability",
+          "lines": [
+            126,
+            162
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "Stability.curve",
+          "lines": [
+            113,
+            123
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "Layout.restrict",
+          "lines": [
+            22,
+            32
+          ]
+        },
+        {
+          "file": "code/cotam/training.py",
+          "symbol": "fit_fold",
+          "lines": [
+            25,
+            105
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/serum_audit.py::check_selection",
+        "code/cotam/review.py::review_trees"
+      ],
+      "scope": "Whole preprocessing and alignment refit after tuning. Hyperparameters fixed across subsamples.",
+      "engineering_choice": "Rotate omitted sets within each class. Positive split gain defines selection. Covariates remain mandatory unless ablated. Report intercept-only fits when no variables survive."
+    },
+    {
+      "id": "budget",
+      "location": "§4.7 lines 422–424, Fig 2",
+      "claim": "Equal 200-trial random search using source outcomes only.",
+      "targets": [
+        {
+          "file": "code/cotam/protocol.py",
+          "symbol": "Protocol.candidates",
+          "lines": [
+            90,
+            102
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "validation_frames",
+          "lines": [
+            58,
+            75
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "tune",
+          "lines": [
+            78,
+            104
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "cross_entropy",
+          "lines": [
+            51,
+            55
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_search",
+        "code/checks/archive_audit.py::verify"
+      ],
+      "scope": "No official ranges or seeds found.",
+      "engineering_choice": "Discrete uniform counts and log-uniform positive scales in transfer.yaml. Use nested source log loss to choose a trial. No target label enters that search."
+    },
+    {
+      "id": "B1-B5",
+      "location": "§4.7 lines 407–412, T1 p5",
+      "claim": "Clinical logistic, microbial forest, metabolite boosting, concatenated boosting and probability averaging.",
+      "targets": [
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "logistic",
+          "lines": [
+            27,
+            30
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "boosted",
+          "lines": [
+            33,
+            49
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "evaluate_baseline",
+          "lines": [
+            151,
+            222
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::verify",
+        "code/checks/serum_audit.py::inspect_fold"
+      ],
+      "scope": "The public analyses cover B4 and the separate serum study covers B3. Clinical comparators require linked covariates.",
+      "engineering_choice": "B2 uses M. B4 includes measured F. B5 averages separately trained block models."
+    },
+    {
+      "id": "B6-B9",
+      "location": "§4.7 lines 412–418, T1",
+      "claim": "Kernel fusion, supervised partial least squares, unsupervised factor analysis and cross-modal metabolite imputation.",
+      "targets": [
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "kernel_weights",
+          "lines": [
+            52,
+            65
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "multi_kernel",
+          "lines": [
+            68,
+            82
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "imputed_pair",
+          "lines": [
+            111,
+            130
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "evaluate_baseline",
+          "lines": [
+            151,
+            222
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Original estimator settings unavailable. These methods are outside the measured public comparison.",
+      "engineering_choice": "Nonnegative kernel alignment with RBF kernels and an SVM. Logistic readouts for PLS and factor scores. Ridge imputation from paired M to E."
+    },
+    {
+      "id": "B10-B12",
+      "location": "§4.7 lines 418–422, T1",
+      "claim": "Attentive TabNet, study centering with scale normalization and stacked clinical plus omic decisions.",
+      "targets": [
+        {
+          "file": "code/cotam/attention.py",
+          "symbol": "tabnet",
+          "lines": [
+            105,
+            131
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "process_pair",
+          "lines": [
+            113,
+            138
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "stacking",
+          "lines": [
+            85,
+            108
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "B11 and B4 may coincide for entirely continuous panels.",
+      "engineering_choice": "B11 scales categorical columns too. B12 trains its logistic combiner on cross-fitted source scores."
+    },
+    {
+      "id": "B13",
+      "location": "T1 row B13, T4 final row, ref 33",
+      "claim": "Tabular foundation learner with and without the CoTAM representation.",
+      "targets": [
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "foundation",
+          "lines": [
+            133,
+            142
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "alternate",
+          "lines": [
+            39,
+            48
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "The foundation comparator requires compatible, separately licensed model weights.",
+      "engineering_choice": "Local TabPFN v2 weights required. No automatic fetching or substitute scores."
+    },
+    {
+      "id": "backbones",
+      "location": "Introduction lines 68–70, T4",
+      "claim": "Compare boosted trees with an MLP, attention and the optional in-context learner.",
+      "targets": [
+        {
+          "file": "code/cotam/attention.py",
+          "symbol": "DenseRisk",
+          "lines": [
+            44,
+            58
+          ]
+        },
+        {
+          "file": "code/cotam/attention.py",
+          "symbol": "FieldAttention",
+          "lines": [
+            11,
+            41
+          ]
+        },
+        {
+          "file": "code/cotam/attention.py",
+          "symbol": "neural_fit",
+          "lines": [
+            61,
+            102
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "alternate",
+          "lines": [
+            39,
+            48
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Neural alternatives use the selected representation. No exact layer or optimizer details in the supplied document.",
+      "engineering_choice": "Two hidden layers or two attention layers, AdamW and logit loss. The alignment and selector retain their tree criterion."
+    },
+    {
+      "id": "internal",
+      "location": "§2.2, §4.1 lines 292,309–315, T1, S2",
+      "claim": "Use nested evaluation on discovery data and a held-out paired analysis.",
+      "targets": [
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "internal",
+          "lines": [
+            52,
+            68
+          ]
+        },
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "random_splits",
+          "lines": [
+            104,
+            108
+          ]
+        },
+        {
+          "file": "code/cotam/experiments.py",
+          "symbol": "split_design",
+          "lines": [
+            79,
+            98
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::verify",
+        "code/checks/serum_audit.py::verify"
+      ],
+      "scope": "Both I and IV are called discovery in different locations. Both designs are available separately.",
+      "engineering_choice": "Five outer and three inner stratified folds. Pooled paired setting uses a 70/30 split by arm."
+    },
+    {
+      "id": "transfer",
+      "location": "§4.8 lines 427–436, Figs 2,3,8, T2–T3",
+      "claim": "Separate four leave-one-out fits from the twelve directed transfers, grouping shifts by platform and geography.",
+      "targets": [
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "transfer",
+          "lines": [
+            71,
+            93
+          ]
+        },
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "Fold.metadata",
+          "lines": [
+            35,
+            49
+          ]
+        },
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "transfer_table",
+          "lines": [
+            85,
+            109
+          ]
+        },
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "transport_strata",
+          "lines": [
+            51,
+            67
+          ]
+        },
+        {
+          "file": "code/cotam/figures.py",
+          "symbol": "directed_grid",
+          "lines": [
+            111,
+            133
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::verify",
+        "code/checks/archive_audit.py::replay_transfer"
+      ],
+      "scope": "The manuscript labels both designs as primary. Their denominators remain separate. The public subset is excluded from both primary designs.",
+      "engineering_choice": "Region and platform are explicit input fields. Cross-region comparisons hold the platform family constant."
+    },
+    {
+      "id": "discrimination",
+      "location": "§4.8 lines 437–441, T1, T2, Fig 3a–g",
+      "claim": "AUROC and AUPRC with 2,000 participant bootstrap replicates and 95 percent intervals.",
+      "targets": [
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "curves",
+          "lines": [
+            43,
+            57
+          ]
+        },
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "Curves.areas",
+          "lines": [
+            29,
+            32
+          ]
+        },
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "fold_bootstrap",
+          "lines": [
+            115,
+            146
+          ]
+        },
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "summarize_bootstrap",
+          "lines": [
+            149,
+            166
+          ]
+        },
+        {
+          "file": "code/cotam/figures.py",
+          "symbol": "discrimination",
+          "lines": [
+            80,
+            88
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/serum_audit.py::compare_metrics",
+        "code/cotam/review.py::review_curves",
+        "code/cotam/review.py::review_series"
+      ],
+      "scope": "Fold macro means and participant-pooled results are distinct.",
+      "engineering_choice": "AUPRC uses average precision at distinct score thresholds. Percentile limits resample within cohort and class, reusing draws for identical held-out strata."
+    },
+    {
+      "id": "strata",
+      "location": "§4.1 lines 316–321, T2",
+      "claim": "Report outcome strata separately and account for repeated participants.",
+      "targets": [
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "by_endpoint",
+          "lines": [
+            187,
+            200
+          ]
+        },
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "participant_pool",
+          "lines": [
+            82,
+            95
+          ]
+        },
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "outcome_breakdown",
+          "lines": [
+            70,
+            82
+          ]
+        },
+        {
+          "file": "code/cotam/reporting.py",
+          "symbol": "model_tables",
+          "lines": [
+            73,
+            94
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Combined performance spans different endpoints.",
+      "engineering_choice": "Average participant scores before pooled statistics. Subgroup reports separate annual, frequent and disease outcomes."
+    },
+    {
+      "id": "calibration",
+      "location": "§2.7, §4.8, Fig 5j,l",
+      "claim": "Report Brier, calibration slope and intercept, ten equal-width bins and ECE.",
+      "targets": [
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "logistic_calibration",
+          "lines": [
+            79,
+            117
+          ]
+        },
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "calibration_bins",
+          "lines": [
+            60,
+            76
+          ]
+        },
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "evaluate",
+          "lines": [
+            160,
+            179
+          ]
+        },
+        {
+          "file": "code/cotam/resampling.py",
+          "symbol": "summarize_regression",
+          "lines": [
+            126,
+            151
+          ]
+        },
+        {
+          "file": "code/cotam/figures.py",
+          "symbol": "calibration",
+          "lines": [
+            136,
+            164
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_bins",
+        "code/checks/serum_audit.py::compare_metrics"
+      ],
+      "scope": "Constant or separated scores cannot identify a finite logistic slope.",
+      "engineering_choice": "Clip only for logit calculations. Report Wald and primary bootstrap intervals with undefined counts."
+    },
+    {
+      "id": "utility",
+      "location": "§§2.7–2.8, §4.8, Fig 5a,i,j",
+      "claim": "Compute net benefit from 0.05 to 0.60, missed events and false alarms at 0.35 and 0.55.",
+      "targets": [
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "contingency",
+          "lines": [
+            147,
+            157
+          ]
+        },
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "Counts.decisions",
+          "lines": [
+            127,
+            144
+          ]
+        },
+        {
+          "file": "code/cotam/resampling.py",
+          "symbol": "operating_draws",
+          "lines": [
+            102,
+            123
+          ]
+        },
+        {
+          "file": "code/cotam/figures.py",
+          "symbol": "error_rates",
+          "lines": [
+            167,
+            195
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_thresholds"
+      ],
+      "scope": "No clinical recommendations.",
+      "engineering_choice": "Grid spacing 0.01. A score at the threshold is counted positive."
+    },
+    {
+      "id": "stats",
+      "location": "§§4.8–4.9, lines 447–463, T1–T4, S8",
+      "claim": "Paired participant differences, DeLong, two-sided proportion test, internal parity margin 0.035 and transfer gain at least 0.020 with positive lower limit.",
+      "targets": [
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "placements",
+          "lines": [
+            42,
+            50
+          ]
+        },
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "delong",
+          "lines": [
+            53,
+            75
+          ]
+        },
+        {
+          "file": "code/cotam/uncertainty.py",
+          "symbol": "comparison",
+          "lines": [
+            169,
+            184
+          ]
+        },
+        {
+          "file": "code/cotam/resampling.py",
+          "symbol": "bootstrap_delong",
+          "lines": [
+            29,
+            52
+          ]
+        },
+        {
+          "file": "code/cotam/metrics.py",
+          "symbol": "proportions",
+          "lines": [
+            182,
+            193
+          ]
+        },
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "paired_comparisons",
+          "lines": [
+            149,
+            185
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "B4 comparison is prespecified. Other comparisons descriptive.",
+      "engineering_choice": "Show interval containment separately from point parity. DeLong on pooled subjects and paired resamples, with singular counts."
+    },
+    {
+      "id": "controls",
+      "location": "§2.8, §4.8, T4 tier 0, Fig 4i",
+      "claim": "Random inputs, within-arm label permutation 100 times, cohort only, majority, and post-alignment permutation.",
+      "targets": [
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "distort",
+          "lines": [
+            151,
+            160
+          ]
+        },
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "within_permute",
+          "lines": [
+            163,
+            169
+          ]
+        },
+        {
+          "file": "code/cotam/experiments.py",
+          "symbol": "Series.jobs",
+          "lines": [
+            60,
+            69
+          ]
+        },
+        {
+          "file": "code/cotam/comparators.py",
+          "symbol": "evaluate_baseline",
+          "lines": [
+            151,
+            222
+          ]
+        },
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "null_distribution",
+          "lines": [
+            112,
+            121
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "A cohort-only model gives constant scores within a single held-out cohort.",
+      "engineering_choice": "Independent standard normal features. Report the null 95th percentile."
+    },
+    {
+      "id": "removals",
+      "location": "§2.4, T4 tier 1, Fig 4b,h",
+      "claim": "Disable risk coupling, transport, CLR, adaptive fusion, sparsity, stability or covariates separately. Test an alternate learner.",
+      "targets": [
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "align",
+          "lines": [
+            151,
+            220
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "assemble",
+          "lines": [
+            79,
+            105
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "fusion",
+          "lines": [
+            108,
+            121
+          ]
+        },
+        {
+          "file": "code/cotam/selection.py",
+          "symbol": "mode_for",
+          "lines": [
+            29,
+            36
+          ]
+        },
+        {
+          "file": "code/cotam/training.py",
+          "symbol": "fit_fold",
+          "lines": [
+            25,
+            105
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::replay_transfer"
+      ],
+      "scope": "The public comparison includes the stability selection ablation.",
+      "engineering_choice": "Uncoupled transport uses uniform marginals and fixed geometric-midpoint gamma. No transport uses equal weights."
+    },
+    {
+      "id": "fusion",
+      "location": "§§2.3,2.5, §4.8, Fig 6h, S2",
+      "claim": "Compare fused scores with the better of B2 and B3 on paired arms and evaluate test-time block masking.",
+      "targets": [
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "fusion_gain",
+          "lines": [
+            124,
+            137
+          ]
+        },
+        {
+          "file": "code/cotam/experiments.py",
+          "symbol": "split_design",
+          "lines": [
+            79,
+            98
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "assemble",
+          "lines": [
+            79,
+            105
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Masking is reported separately from naturally absent blocks.",
+      "engineering_choice": "Replace the requested evaluation block by its training mean on the fitted scale."
+    },
+    {
+      "id": "harmonisation",
+      "location": "§2.6, S3, Fig 4g",
+      "claim": "Study scaling, distribution adjustment, CLR alone and transport with prior or subsequent harmonization.",
+      "targets": [
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "normal_scores",
+          "lines": [
+            96,
+            103
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "process_pair",
+          "lines": [
+            113,
+            138
+          ]
+        },
+        {
+          "file": "code/cotam/alignment.py",
+          "symbol": "assemble",
+          "lines": [
+            79,
+            105
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "No original distribution adjustment algorithm supplied.",
+      "engineering_choice": "Within-study rank normal scores. Prior scales CLR before computing costs. Post standardizes fused coordinates from the fitted reference."
+    },
+    {
+      "id": "sensitivity",
+      "location": "§4.9, S8–S10, Figs 4a,f and 5b",
+      "claim": "Two-source, region, platform, random 70/30, size 20–100 percent, case selection 20/25/29/35/40 percent, 5 and 10 percent noise, clinical interactions and multiple imputation.",
+      "targets": [
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "partition",
+          "lines": [
+            96,
+            101
+          ]
+        },
+        {
+          "file": "code/cotam/design.py",
+          "symbol": "prevalence_sample",
+          "lines": [
+            139,
+            148
+          ]
+        },
+        {
+          "file": "code/cotam/experiments.py",
+          "symbol": "plan",
+          "lines": [
+            136,
+            159
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "prepare",
+          "lines": [
+            195,
+            241
+          ]
+        },
+        {
+          "file": "code/cotam/study.py",
+          "symbol": "multiple_runs",
+          "lines": [
+            70,
+            85
+          ]
+        },
+        {
+          "file": "code/cotam/reporting.py",
+          "symbol": "learning_curve",
+          "lines": [
+            187,
+            209
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Fraction and prevalence changes apply to eligible IV. Observed prevalence is not overwritten.",
+      "engineering_choice": "Select without replacement and use independent Bernoulli label flips in training only. Enrollment is kept distinct from eligible analyses."
+    },
+    {
+      "id": "signature",
+      "location": "§2.9, S1, Fig 6a–e,i",
+      "claim": "Exact path-dependent tree attributions and joint taxon–metabolite contributions. Summarize direction and stability only where measured.",
+      "targets": [
+        {
+          "file": "code/cotam/attribution.py",
+          "symbol": "paths",
+          "lines": [
+            29,
+            49
+          ]
+        },
+        {
+          "file": "code/cotam/attribution.py",
+          "symbol": "PathLeaf.coalition",
+          "lines": [
+            19,
+            26
+          ]
+        },
+        {
+          "file": "code/cotam/attribution.py",
+          "symbol": "explain",
+          "lines": [
+            90,
+            127
+          ]
+        },
+        {
+          "file": "code/cotam/attribution.py",
+          "symbol": "Effects.summarize",
+          "lines": [
+            58,
+            87
+          ]
+        },
+        {
+          "file": "code/cotam/signatures.py",
+          "symbol": "analyze_signatures",
+          "lines": [
+            163,
+            171
+          ]
+        },
+        {
+          "file": "code/cotam/figures.py",
+          "symbol": "signature_chart",
+          "lines": [
+            225,
+            248
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "No taxonomic evidence is attributed to an arm that has none. Public genome identifiers support genome-level effects only.",
+      "engineering_choice": "Enumerate coalitions on each leaf path. Standardized effect is attribution covariance with a unit-SD feature. Rank interaction pairs by mean absolute Shapley interaction."
+    },
+    {
+      "id": "auxiliary",
+      "location": "§4.1 lines 322–326, p19 refs 41–42",
+      "claim": "Out-of-disease reference distributions and paired direction checks remain separate from model performance.",
+      "targets": [
+        {
+          "file": "code/cotam/context.py",
+          "symbol": "auxiliary",
+          "lines": [
+            179,
+            193
+          ]
+        },
+        {
+          "file": "code/cotam/context.py",
+          "symbol": "associations",
+          "lines": [
+            87,
+            107
+          ]
+        },
+        {
+          "file": "code/cotam/context.py",
+          "symbol": "reference_shift",
+          "lines": [
+            140,
+            176
+          ]
+        }
+      ],
+      "checks": [],
+      "scope": "Original auxiliary subsets unidentified. These data do not contribute to cohort performance.",
+      "engineering_choice": "Compare CLR centroids, reference quantiles and within-study Spearman directions."
+    },
+    {
+      "id": "cost",
+      "location": "§2.10 and S11, §4.10",
+      "claim": "Measure real elapsed times and process high-water memory. Record study settings and seed.",
+      "targets": [
+        {
+          "file": "code/cotam/study.py",
+          "symbol": "measured",
+          "lines": [
+            88,
+            96
+          ]
+        },
+        {
+          "file": "code/cotam/study.py",
+          "symbol": "peak_bytes",
+          "lines": [
+            53,
+            55
+          ]
+        },
+        {
+          "file": "code/cotam/storage.py",
+          "symbol": "timed",
+          "lines": [
+            93,
+            98
+          ]
+        },
+        {
+          "file": "code/cotam/storage.py",
+          "symbol": "save_fit",
+          "lines": [
+            65,
+            74
+          ]
+        },
+        {
+          "file": "code/cotam/storage.py",
+          "symbol": "restore_fit",
+          "lines": [
+            77,
+            89
+          ]
+        },
+        {
+          "file": "code/cotam/reporting.py",
+          "symbol": "fit_tables",
+          "lines": [
+            130,
+            161
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review_trees",
+        "code/cotam/review.py::review_fold"
+      ],
+      "scope": "No hardware equivalence claim. Selection excludes search time. Alignment and boosting timed jointly."
+    },
+    {
+      "id": "outputs",
+      "location": "Figs 3–6, T1–T4, S1–S11",
+      "claim": "Produce fold estimates, contrasts, threshold tables, sensitivity summaries and selected diagnostic panels.",
+      "targets": [
+        {
+          "file": "code/cotam/reporting.py",
+          "symbol": "export_tables",
+          "lines": [
+            230,
+            240
+          ]
+        },
+        {
+          "file": "code/cotam/figures.py",
+          "symbol": "render",
+          "lines": [
+            267,
+            313
+          ]
+        },
+        {
+          "file": "code/cotam/review.py",
+          "symbol": "review",
+          "lines": [
+            249,
+            259
+          ]
+        },
+        {
+          "file": "code/checks/serum_audit.py",
+          "symbol": "verify",
+          "lines": [
+            181,
+            212
+          ]
+        }
+      ],
+      "checks": [
+        "code/cotam/review.py::review",
+        "code/checks/archive_audit.py::verify",
+        "code/checks/serum_audit.py::verify"
+      ],
+      "scope": "Summary tables and figures are derived from the fitted models and observed outcomes."
+    },
+    {
+      "id": "shotgun_crosswalk",
+      "location": "§4.1 lines 292–300, p19 lines 471–475, S5. PMC7676259.1 Supplementary Data 2, 29 and 31",
+      "claim": "The discovery and validation samples come from the same sequencing study on distinct instruments. Each arm has disease status as the outcome.",
+      "scope": "The public manifest individually confirms the discovery diagnoses through the Type field. Validation totals agree with the cited study. Its group prefixes do not independently establish individual diagnoses.",
+      "engineering_choice": "Restrict to WGS runs. Join by sample alias, BioSample and expected platform. Interpret VC as COPD and VH as healthy only when validation counts agree. Hash identifiers within the source study.",
+      "targets": [
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "runs_by_alias",
+          "lines": [
+            58,
+            83
+          ]
+        },
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "table",
+          "lines": [
+            45,
+            55
+          ]
+        },
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "join_subjects",
+          "lines": [
+            86,
+            125
+          ]
+        },
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "load_faecal",
+          "lines": [
+            195,
+            229
+          ]
+        },
+        {
+          "file": "code/cotam/assays.py",
+          "symbol": "subject",
+          "lines": [
+            9,
+            12
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "metadata",
+          "lines": [
+            40,
+            77
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::metadata",
+        "code/checks/archive_audit.py::check_inputs"
+      ]
+    },
+    {
+      "id": "genome_basis",
+      "location": "§4.3 lines 347–350 and S6. PMC7676259.1 supplementary workbook 6, shotgun count sheets",
+      "claim": "The paper constructs a relative abundance block at genus and species level and a distinct functional panel.",
+      "scope": "Only a proxy is evaluated here. Source sheets supply genome-size-scaled read counts. No complete frozen taxonomy or per-person orthologue matrix was located. Genome-specific enrichment is unsuitable as participant data.",
+      "engineering_choice": "Drop unmapped counts and explanatory lines, close the mapped rows within each sample and match genome accession strings before prevalence filtering. Retain discovery order for both directions.",
+      "targets": [
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "genome_panel",
+          "lines": [
+            128,
+            152
+          ]
+        },
+        {
+          "file": "code/cotam/public.py",
+          "symbol": "pair_inputs",
+          "lines": [
+            44,
+            57
+          ]
+        },
+        {
+          "file": "code/cotam/chemistry.py",
+          "symbol": "common_panels",
+          "lines": [
+            35,
+            56
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "genome_frame",
+          "lines": [
+            80,
+            85
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::genome_frame",
+        "code/checks/archive_audit.py::replay_transfer"
+      ]
+    },
+    {
+      "id": "faecal_link",
+      "location": "§4.1 lines 292–300 and §4.3. PMC7676259.1 Supplementary Data 2, 4, 24 and 29",
+      "claim": "Cohort I includes 934 faecal metabolites paired to 57 shotgun profiles. The manuscript treats II as paired as well.",
+      "scope": "Only I has a confirmed participant-level metabolite sheet. Neither validation-arm metabolomics nor the complete clinical panel is inferred.",
+      "engineering_choice": "Validate both metabolite header rows, compound IDs and per-row detection counts. Preserve blank measurements until preprocessing. Report medication and spirometry coverage separately.",
+      "targets": [
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "faecal_metabolites",
+          "lines": [
+            155,
+            180
+          ]
+        },
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "clinical_coverage",
+          "lines": [
+            183,
+            192
+          ]
+        },
+        {
+          "file": "code/cotam/faecal.py",
+          "symbol": "load_faecal",
+          "lines": [
+            195,
+            229
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "check_inputs",
+          "lines": [
+            88,
+            158
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::metadata",
+        "code/checks/archive_audit.py::check_inputs"
+      ]
+    },
+    {
+      "id": "blood_link",
+      "location": "§4.1 lines 301–308, §4.3 and S5. MTBLS9119 sample, assay and assignment files",
+      "claim": "Cohort III uses positive and negative reverse-phase measurements for the frequent-exacerbator phenotype. The paper describes 50 subjects across two studies.",
+      "scope": "The accessible sample records contain 30 experimental samples. No completion of the missing external set. No manuscript metabolite mask is available.",
+      "engineering_choice": "Exclude pooled controls. Match experimental samples by assay and assignment header. Keep polarity-local IDs within III and admit only single unambiguous numeric HMDB accessions unique in each panel for transfer. This cannot establish comparability of assay units.",
+      "targets": [
+        {
+          "file": "code/cotam/deposits.py",
+          "symbol": "assay_names",
+          "lines": [
+            53,
+            65
+          ]
+        },
+        {
+          "file": "code/cotam/deposits.py",
+          "symbol": "load_serum",
+          "lines": [
+            68,
+            112
+          ]
+        },
+        {
+          "file": "code/cotam/assays.py",
+          "symbol": "compound_names",
+          "lines": [
+            15,
+            34
+          ]
+        },
+        {
+          "file": "code/cotam/public.py",
+          "symbol": "shared_chemistry",
+          "lines": [
+            13,
+            18
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "unique_hmdb",
+          "lines": [
+            32,
+            37
+          ]
+        },
+        {
+          "file": "code/checks/serum_audit.py",
+          "symbol": "independent_data",
+          "lines": [
+            28,
+            48
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::unique_hmdb",
+        "code/checks/archive_audit.py::check_inputs",
+        "code/checks/serum_audit.py::independent_data"
+      ]
+    },
+    {
+      "id": "plasma_window",
+      "location": "§4.1 lines 309–318, §4.2 lines 336–345, S4–S5. PMC13598146.1 source workbook, Supplemental Figure S7c",
+      "claim": "Cohort IV requires at least one event within 365 days of baseline and sufficient follow-up.",
+      "scope": "The source workbook describes a three-year outcome. The spectral archive member lists do not supply dated, individually linked annual outcomes. Eligibility remains unresolved.",
+      "engineering_choice": "Block the annual analysis on this evidence. Reject unreviewed changes to the endpoint heading and retain the curated event_365 and followup_days eligibility checks.",
+      "targets": [
+        {
+          "file": "code/cotam/plasma.py",
+          "symbol": "source_window",
+          "lines": [
+            17,
+            40
+          ]
+        },
+        {
+          "file": "code/cotam/plasma.py",
+          "symbol": "spectra_index",
+          "lines": [
+            43,
+            63
+          ]
+        },
+        {
+          "file": "code/cotam/public.py",
+          "symbol": "load_public",
+          "lines": [
+            21,
+            41
+          ]
+        },
+        {
+          "file": "code/cotam/cohorts.py",
+          "symbol": "eligibility",
+          "lines": [
+            126,
+            149
+          ]
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "public_subset",
+      "location": "§§4.1, 4.3, 4.6 and 4.8, S5–S7 and Table 3",
+      "claim": "The manuscript distinguishes outcomes and assesses transfer across cohorts. Different assays can be measured in different arms.",
+      "scope": "Exploratory engineering analysis. The observed panels support internal I, II and III comparisons, shared genomes I with II, and shared compounds I with III. No annual estimate, no II with III and no full leave-one-cohort-out result.",
+      "engineering_choice": "Restrict each transfer to the common measured block. Run CoTAM, B4 and the stability ablation. Store unavailable inputs separately and exclude these comparisons from the primary margin tests. Independently rejoin the deposited tables, check folds, reconstruct nearest-neighbor filling and traverse saved transfer trees and recalculate losses and three metrics.",
+      "targets": [
+        {
+          "file": "code/cotam/resources.py",
+          "symbol": "collect",
+          "lines": [
+            187,
+            199
+          ]
+        },
+        {
+          "file": "code/cotam/resources.py",
+          "symbol": "audit_archive",
+          "lines": [
+            172,
+            184
+          ]
+        },
+        {
+          "file": "code/cotam/public.py",
+          "symbol": "load_public",
+          "lines": [
+            21,
+            41
+          ]
+        },
+        {
+          "file": "code/cotam/public.py",
+          "symbol": "pair_inputs",
+          "lines": [
+            44,
+            57
+          ]
+        },
+        {
+          "file": "code/cotam/experiments.py",
+          "symbol": "split_design",
+          "lines": [
+            79,
+            98
+          ]
+        },
+        {
+          "file": "code/cotam/study.py",
+          "symbol": "inputs",
+          "lines": [
+            58,
+            67
+          ]
+        },
+        {
+          "file": "code/cotam/contrasts.py",
+          "symbol": "paired_comparisons",
+          "lines": [
+            149,
+            185
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "donor_means",
+          "lines": [
+            161,
+            178
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "replay_transfer",
+          "lines": [
+            181,
+            225
+          ]
+        },
+        {
+          "file": "code/checks/archive_audit.py",
+          "symbol": "verify",
+          "lines": [
+            228,
+            272
+          ]
+        }
+      ],
+      "checks": [
+        "code/checks/archive_audit.py::verify",
+        "code/checks/archive_audit.py::replay_transfer",
+        "code/cotam/review.py::review"
+      ]
+    }
+  ],
+  "configuration": {
+    "experiments": "code/cotam/comparisons.yaml",
+    "parameters": "code/cotam/transfer.yaml"
+  }
+}

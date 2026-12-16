@@ -1,0 +1,10 @@
+Study question	Manuscript	Implementation	Evidence
+Which samples belong together?	§4.1 and S5	faecal, deposits, assays	ENA run manifest, study workbooks and polarity-specific assignment files
+Which outcome is measured?	§4.2 and S4–S5	cohorts, plasma, public	Clinical codes, serum phenotype and plasma observation window
+Which features cross cohorts?	§§4.3–4.4 and S6–S7	chemistry, intake, public	Genome identifiers, HMDB overlap and fold-specific detection
+How are the panels aligned?	§4.5 equations 1–3	transport, alignment, boost	Marginal residuals, regularized transport costs, weights and loss histories
+Which features persist?	§4.6 and S1	selection, training	Retention frequencies and selected tree columns
+How are comparisons defined?	§§4.7–4.9 and S8–S10	design, experiments, contrasts	Experiment groups, source and target partitions, outcome strata
+How are the estimates read?	§§2.7–2.8 and Figures 3–5	metrics, uncertainty, reporting	Discrimination, calibration and threshold-specific counts
+What contributes to a score?	§2.9 and Figure 6	attribution, signatures	Tree paths and measured feature contributions
+How can the analysis be inspected?	§4.10 and S11	storage, review, checks.archive_audit, checks.serum_audit	Source measurements, fitted trees, fold summaries and participant counts

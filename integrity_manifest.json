@@ -1,0 +1,381 @@
+{
+  "algorithm": "sha256",
+  "excluded_self": "integrity_manifest.json",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "55cc19a90df0e3e57ec16e253ec11480f712f2c5c4dbc74c64a41035fe278a6f",
+      "bytes": 297
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "d56f83421730c90f97770dd9c15346b2b004c10ab0b8fafe702940526f6d1afb",
+      "bytes": 1531
+    },
+    {
+      "path": "README.md",
+      "sha256": "46e1e6cedc8917cd72b22f0499bd7072c691724950c0e10996f32c14890e97d3",
+      "bytes": 2930
+    },
+    {
+      "path": "claim_to_code.json",
+      "sha256": "e45f339ece563f847f25f8e3ce04961060c8902c0fd39048f188f86abf36403e",
+      "bytes": 53840
+    },
+    {
+      "path": "code/.gitignore",
+      "sha256": "c227d209e8291e69cee4472757f8633ca8d0d6384d27c7daede4b51c81ad327a",
+      "bytes": 53
+    },
+    {
+      "path": "code/.pre-commit-config.yaml",
+      "sha256": "4bd74c5925f9b32827666004b3bcc52db5087d77664d7a7dffd3fbfefd7141ae",
+      "bytes": 408
+    },
+    {
+      "path": "code/Dockerfile",
+      "sha256": "28f3af534b73f5b043bf7c5d7884145d7ccefa0e9cd51ab2080f16f36d4083ef",
+      "bytes": 295
+    },
+    {
+      "path": "code/checks/archive_audit.py",
+      "sha256": "57f3c59233436ea779a6b8f44da3af42309ee2189caf0ee720f099499afb7545",
+      "bytes": 12413,
+      "code_lines": 239,
+      "logical_lines": 178,
+      "statements": 176
+    },
+    {
+      "path": "code/checks/serum_audit.py",
+      "sha256": "b86cd0c2cb365a5202c7101e3457a356f5fea6da065198750989af444b39b4ee",
+      "bytes": 8922,
+      "code_lines": 195,
+      "logical_lines": 158,
+      "statements": 158
+    },
+    {
+      "path": "code/cotam/__init__.py",
+      "sha256": "7eab1403c00e723c967ef3d622b10165040b46bb601bd107868f609f7301643d",
+      "bytes": 87,
+      "code_lines": 2,
+      "logical_lines": 2,
+      "statements": 2
+    },
+    {
+      "path": "code/cotam/alignment.py",
+      "sha256": "af1f2d091dbe959ce933b8f8a4679cfd8437e89ed514bbef7a77a7ee76db7fb0",
+      "bytes": 7435,
+      "code_lines": 194,
+      "logical_lines": 140,
+      "statements": 135
+    },
+    {
+      "path": "code/cotam/assays.py",
+      "sha256": "8600c86c24485b389cba9fb6be84b29fb5196e519082865b0078e4d8157d724c",
+      "bytes": 1234,
+      "code_lines": 29,
+      "logical_lines": 29,
+      "statements": 27
+    },
+    {
+      "path": "code/cotam/attention.py",
+      "sha256": "6b662778a569c7570d7bf25a96ff11dec27492c94e3b69c992b6601a659b56b1",
+      "bytes": 4413,
+      "code_lines": 109,
+      "logical_lines": 73,
+      "statements": 72
+    },
+    {
+      "path": "code/cotam/attribution.py",
+      "sha256": "d78ef7d73251ae97c542f5aa4bf1f82cf13f8cf63b5d32941268daba6b5d76a3",
+      "bytes": 6138,
+      "code_lines": 133,
+      "logical_lines": 113,
+      "statements": 110
+    },
+    {
+      "path": "code/cotam/boost.py",
+      "sha256": "533861d0e1cfab60d723090bcedc7aa7c632282a27e46215839e65de321edfa5",
+      "bytes": 8369,
+      "code_lines": 200,
+      "logical_lines": 157,
+      "statements": 153
+    },
+    {
+      "path": "code/cotam/chemistry.py",
+      "sha256": "65ff47a4a9cc06b590ea09449bf11c5705597f76e8dd92768d5ed9400a450f86",
+      "bytes": 8572,
+      "code_lines": 203,
+      "logical_lines": 180,
+      "statements": 174
+    },
+    {
+      "path": "code/cotam/cohorts.py",
+      "sha256": "b1517298eedd97ddccce259c9828239be7eee8b7a1d4c76f8f5f1a644ef05c97",
+      "bytes": 8492,
+      "code_lines": 184,
+      "logical_lines": 168,
+      "statements": 165
+    },
+    {
+      "path": "code/cotam/comparators.py",
+      "sha256": "2d1bff8b51d7292d9f7c03f09278059bef831d3404253dda4b3e68ef391823ea",
+      "bytes": 8562,
+      "code_lines": 192,
+      "logical_lines": 169,
+      "statements": 165
+    },
+    {
+      "path": "code/cotam/comparisons.yaml",
+      "sha256": "2460d64df65a10a00d798f140e615ceed7fa2314f3d979c0f461333a067ad2c0",
+      "bytes": 1459
+    },
+    {
+      "path": "code/cotam/context.py",
+      "sha256": "ae2bb71e830d0297280f3a10b576f3511d66d2ae58db18aa3b321a38ffa5181f",
+      "bytes": 8401,
+      "code_lines": 174,
+      "logical_lines": 145,
+      "statements": 142
+    },
+    {
+      "path": "code/cotam/contrasts.py",
+      "sha256": "e5c31a4d7f3d11d04f08cdd66c734f272595ab0f30d540427fce1022cf2dd1c3",
+      "bytes": 8503,
+      "code_lines": 193,
+      "logical_lines": 140,
+      "statements": 137
+    },
+    {
+      "path": "code/cotam/deposits.py",
+      "sha256": "120f078f2d71ef6e5d67c607c778d333ea033e61685baa62ff6ea0b24a2d1c92",
+      "bytes": 4558,
+      "code_lines": 100,
+      "logical_lines": 87,
+      "statements": 87
+    },
+    {
+      "path": "code/cotam/design.py",
+      "sha256": "978c69b6488041c34c4df7177dbbfd57f49e8f6a2ca075606179a1c3c9d772af",
+      "bytes": 6910,
+      "code_lines": 140,
+      "logical_lines": 120,
+      "statements": 118
+    },
+    {
+      "path": "code/cotam/experiments.py",
+      "sha256": "3427c6166beacb7f4b083271e540d11bcfdcd624a8c062995dd47b9ba64e23a5",
+      "bytes": 5333,
+      "code_lines": 133,
+      "logical_lines": 114,
+      "statements": 110
+    },
+    {
+      "path": "code/cotam/faecal.py",
+      "sha256": "0484d3534722e3b37de0b2fd22c697072222f3a98d85d0e37dc0ea7aecdf51e6",
+      "bytes": 9796,
+      "code_lines": 201,
+      "logical_lines": 185,
+      "statements": 182
+    },
+    {
+      "path": "code/cotam/figures.py",
+      "sha256": "37691353edf9ff159f131c2f2e8cb16783a478d98d8ebfb01958cd715319ac11",
+      "bytes": 12985,
+      "code_lines": 273,
+      "logical_lines": 239,
+      "statements": 239
+    },
+    {
+      "path": "code/cotam/intake.py",
+      "sha256": "c9a58937f6665ce621a8a9c41e4a5271d6ad90951d9dbf960709cb77cb6dafdf",
+      "bytes": 13013,
+      "code_lines": 298,
+      "logical_lines": 240,
+      "statements": 237
+    },
+    {
+      "path": "code/cotam/metrics.py",
+      "sha256": "ee50171228655a2801bb5a336b4163a46315b5dce2ea2fc717f943f145965712",
+      "bytes": 6694,
+      "code_lines": 160,
+      "logical_lines": 115,
+      "statements": 113
+    },
+    {
+      "path": "code/cotam/plasma.py",
+      "sha256": "6266b66916e40e56b2a5f16201499ecc04bf9547ae7dc934bb0282ba4fe2169b",
+      "bytes": 2785,
+      "code_lines": 63,
+      "logical_lines": 47,
+      "statements": 45
+    },
+    {
+      "path": "code/cotam/protocol.py",
+      "sha256": "51912c8b09409ad09224e5caba0e94d0d8a5474089570d0f22bbd6f475cae3e7",
+      "bytes": 4544,
+      "code_lines": 146,
+      "logical_lines": 126,
+      "statements": 121
+    },
+    {
+      "path": "code/cotam/public.py",
+      "sha256": "e6087eaffd899a6bf437ea5ea52f2240880a2ab8f28dd9917a4c65bb97446c43",
+      "bytes": 2209,
+      "code_lines": 47,
+      "logical_lines": 36,
+      "statements": 35
+    },
+    {
+      "path": "code/cotam/reporting.py",
+      "sha256": "51086074f5f32daa8e3bf72f16faf26773af8411e2e735d118ed20c1a1c7603a",
+      "bytes": 10029,
+      "code_lines": 201,
+      "logical_lines": 173,
+      "statements": 172
+    },
+    {
+      "path": "code/cotam/resampling.py",
+      "sha256": "f4e594351edf00fcc7485cc0da827ea262a8021e7200affbe825492512d7499c",
+      "bytes": 6124,
+      "code_lines": 146,
+      "logical_lines": 121,
+      "statements": 119
+    },
+    {
+      "path": "code/cotam/resources.py",
+      "sha256": "0bed8039392c359ca89ce6312410e6bdc2c8337c5349b380f760a22ba4144a0b",
+      "bytes": 9174,
+      "code_lines": 192,
+      "logical_lines": 162,
+      "statements": 158
+    },
+    {
+      "path": "code/cotam/review.py",
+      "sha256": "0143707d64d3358954f0c2f19e8f0a5a71e6b3b14cf1a1ad639c288ccf3a04b8",
+      "bytes": 11711,
+      "code_lines": 230,
+      "logical_lines": 212,
+      "statements": 212
+    },
+    {
+      "path": "code/cotam/selection.py",
+      "sha256": "494bc2408024dbf3b79634a9b6321dcff236b28043640da9557dc5056e1bac26",
+      "bytes": 5175,
+      "code_lines": 135,
+      "logical_lines": 97,
+      "statements": 93
+    },
+    {
+      "path": "code/cotam/signatures.py",
+      "sha256": "6a9ec9ce8b0fd768b25c14c207b04ddfb31c759e3683caa8d91b1dc82e2ce99e",
+      "bytes": 6817,
+      "code_lines": 157,
+      "logical_lines": 117,
+      "statements": 116
+    },
+    {
+      "path": "code/cotam/storage.py",
+      "sha256": "460f0f0129382b246e937a4f05e2c1b5c87ebb8b95972672d819b2839f98e6f8",
+      "bytes": 2780,
+      "code_lines": 78,
+      "logical_lines": 66,
+      "statements": 63
+    },
+    {
+      "path": "code/cotam/study.py",
+      "sha256": "c04f7380cc2926c97df9f84368d55cac12043f43c02f3346c0932f5f21d720fe",
+      "bytes": 8800,
+      "code_lines": 200,
+      "logical_lines": 171,
+      "statements": 168
+    },
+    {
+      "path": "code/cotam/training.py",
+      "sha256": "ba432d696833ed643e3ff976b6dbaf1e7be932f367b99dfcc54a225abc9d6334",
+      "bytes": 3590,
+      "code_lines": 93,
+      "logical_lines": 61,
+      "statements": 59
+    },
+    {
+      "path": "code/cotam/transfer.yaml",
+      "sha256": "8aa62c393dba9b66fe435edd99f9aad11cebd7c4844d0dff63ec2971ad0132fc",
+      "bytes": 1070
+    },
+    {
+      "path": "code/cotam/transport.py",
+      "sha256": "4d9df3c432c3a0e235402c887166ad7245fe97d5fb2e9ff26fecf47dab3621fa",
+      "bytes": 7131,
+      "code_lines": 168,
+      "logical_lines": 141,
+      "statements": 138
+    },
+    {
+      "path": "code/cotam/uncertainty.py",
+      "sha256": "6b5995f0fec5227901e9d976d392e45cbe7e3404377f1f6e03fb9e94fdd56e32",
+      "bytes": 7466,
+      "code_lines": 164,
+      "logical_lines": 134,
+      "statements": 132
+    },
+    {
+      "path": "code/environment.yml",
+      "sha256": "f67419ad209816c0d25440927383923f548354608622a55a04d9e8e5a2d0edac",
+      "bytes": 114
+    },
+    {
+      "path": "code/pyproject.toml",
+      "sha256": "ab142337f10edeb030ec4a2c5ca9e62bd2ea9c86869cdbdf71aa1c976c71d57f",
+      "bytes": 224
+    },
+    {
+      "path": "code/requirements.txt",
+      "sha256": "b7593e984dd5c98b4085b020a1c3415f624c69dee94cf76db4bc85621f25e826",
+      "bytes": 205
+    },
+    {
+      "path": "code/seal.py",
+      "sha256": "119e35c9b0a2d3c4a6ad3dfcf7c7df79aa9bf22cb4926b6ab6b740c4894cf13a",
+      "bytes": 8788,
+      "code_lines": 196,
+      "logical_lines": 179,
+      "statements": 179
+    },
+    {
+      "path": "dataset_urls.txt",
+      "sha256": "8982a41c2edda54490fcfdf5c6f7fd7142c7045491b0ad2bd2cb79349c00e5fd",
+      "bytes": 1466
+    },
+    {
+      "path": "design.tsv",
+      "sha256": "91bcb35808f1e733e97f461ab33a909e36d28d0801e7a8104c8d11cf1bc8df39",
+      "bytes": 1325
+    },
+    {
+      "path": "study.json",
+      "sha256": "bd8a0c09669f79489a02fec06282a791c6d75a7f954ba7b6777efd4eff21a9fa",
+      "bytes": 4977
+    },
+    {
+      "path": "verification_report.json",
+      "sha256": "00c5c7c7e08ef42d57483730a6328b3520788b0438ac419ecfc801b3a80b2a0a",
+      "bytes": 82202
+    }
+  ],
+  "python": {
+    "checks": {
+      "code_lines": 434,
+      "logical_lines": 336,
+      "statements": 334
+    },
+    "analysis_and_audit": {
+      "code_lines": 5134,
+      "logical_lines": 4259,
+      "statements": 4178
+    }
+  },
+  "resolved_claims": 39,
+  "files_hashed": 51,
+  "counting": "code_lines counts distinct rows with a name, number or string token. Logical lines count statement-ending newlines."
+}

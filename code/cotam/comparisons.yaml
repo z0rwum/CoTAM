@@ -1,0 +1,45 @@
+main:
+  designs: [internal_I, internal_IV, loco, directed]
+  methods: [cotam, B4]
+comparators:
+  designs: [internal_I, internal_IV, loco, directed]
+  methods: [cotam, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, B11, B12, B13]
+ablation:
+  designs: [internal_I, internal_IV, loco, directed]
+  methods: [cotam, uncoupled, no_transport, no_clr, fixed, no_sparsity, no_stability, no_clinical, foundation]
+controls:
+  designs: [internal_I, internal_IV, loco, directed]
+  methods: [cotam, random, permuted, cohort, majority, permuted_after]
+harmonisation:
+  designs: [internal_IV, loco, directed]
+  methods: [B11, rank, clr_only, cotam, prior, post]
+fusion:
+  designs: [paired_holdout, paired]
+  methods: [cotam, B2, B3]
+masking:
+  designs: [masked]
+  methods: [cotam, mask_M, mask_E]
+backbones:
+  designs: [internal_I, internal_IV, loco, directed]
+  methods: [cotam, attention, mlp]
+splits:
+  designs: [loco, two_sources, same_region, cross_region, cross_platform, random70]
+  methods: [cotam, B4]
+size:
+  designs: [internal_IV, loco, directed]
+  methods: [cotam, B4]
+prevalence:
+  designs: [internal_IV, loco, directed]
+  methods: [cotam, B4]
+noise:
+  designs: [loco, directed]
+  methods: [cotam, B4]
+adjustment:
+  designs: [loco, directed]
+  methods: [cotam, covariate_interactions, multiple]
+serum:
+  designs: [serum]
+  methods: [cotam, no_stability, B3]
+public:
+  designs: [within_I, within_II, within_III, genomes, compounds]
+  methods: [cotam, B4, no_stability]

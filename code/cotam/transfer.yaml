@@ -1,0 +1,56 @@
+paper:
+  prevalence: 0.10
+  followup: 365
+  trials: 200
+  refits: 100
+  fraction: 0.80
+  keep: 0.70
+  bootstrap: 2000
+  permutations: 100
+  bins: 10
+  lower: 0.05
+  upper: 0.60
+  parity: 0.035
+  improvement: 0.020
+  sample_sizes: [0.2, 0.4, 0.6, 0.8, 1.0]
+  rates: [0.20, 0.25, 0.29, 0.35, 0.40]
+  noise: [0.05, 0.10]
+  operating_points: [0.35, 0.55]
+defaults:
+  seed: 319
+  zero_fraction: 0.5
+  neighbors: 5
+  imputation_draws: 5
+  outer: 5
+  inner: 3
+  tolerance: 0.0000001
+  iterations: 2000
+  decay: 0.7
+  minimum_gamma: 0.01
+  anneal_patience: 2
+  max_proposals: 8
+  tilt: 0.25
+  step_size: 1.0
+  epochs: 30
+  batch: 32
+  width: 32
+  neural_rate: 0.001
+  dropout: 0.15
+  attention_heads: 4
+  threads: 1
+  threshold_step: 0.01
+  interaction_limit: 25
+  foundation_weights: null
+space:
+  trees: [32, 160]
+  depth: [2, 5]
+  leaf: [2, 10]
+  rate: [0.03, 0.2]
+  eta: [0.00001, 0.005]
+  lambda_m: [0.000001, 0.001]
+  lambda_e: [0.000001, 0.001]
+  temperature: [0.5, 100.0]
+  gamma: [1.0, 40.0]
+  regularization: [0.01, 20.0]
+  components: [1, 8]
+  bandwidth: [0.05, 5.0]

@@ -1,0 +1,15 @@
+https://www.ncbi.nlm.nih.gov/bioproject/PRJNA562766
+https://www.ncbi.nlm.nih.gov/sra/?term=PRJNA562766
+https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA562766&result=read_run&fields=study_accession,run_accession,sample_accession,sample_alias,sample_title,library_strategy,instrument_model,base_count,read_count&format=tsv
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119/files
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119/download?file=s_MTBLS9119.txt
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119/download?file=a_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling.txt
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119/download?file=a_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling.txt
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119/download?file=m_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv
+https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9119/download?file=m_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv
+https://ngdc.cncb.ac.cn/omix/release/OMIX011501
+https://bioconductor.org/packages/curatedMetagenomicData/
+https://pmc-oa-opendata.s3.amazonaws.com/PMC7676259.1/41467_2020_19701_MOESM5_ESM.xlsx
+https://pmc-oa-opendata.s3.amazonaws.com/PMC7676259.1/41467_2020_19701_MOESM6_ESM.xlsx
+https://pmc-oa-opendata.s3.amazonaws.com/PMC13598146.1/41467_2026_77040_MOESM4_ESM.xlsx

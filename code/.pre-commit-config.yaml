@@ -1,0 +1,7 @@
+repos:
+  - repo: local
+    hooks:
+      - {id: lint, name: Ruff, language: system, entry: ruff check, types: [python]}
+      - {id: format, name: Black, language: system, entry: black --check, types: [python]}
+      - {id: imports, name: isort, language: system, entry: isort --check-only, types: [python]}
+      - {id: types, name: mypy, language: system, entry: mypy --strict cotam, pass_filenames: false}

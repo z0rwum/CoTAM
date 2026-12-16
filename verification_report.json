@@ -1,0 +1,2630 @@
+{
+  "title": "Gut Microbiome and Metabolomic Signatures for Machine Learning-Based Prediction of COPD Exacerbation Risk Across Clinical Cohorts",
+  "status": "PARTIALLY_VERIFIED",
+  "evidence_scope": "Measured public subsets of I, II and III. Each PASS covers one stated procedure. No four-cohort or clinical validation claim. No participant files, scores or fitted objects are distributed.",
+  "manuscript_review": {
+    "checked_material": "Supplied manuscript including S1–S11, equations 1–3, Tables 1–4 and Figures 1–8. Additional evidence from the sequencing manifest, three source workbooks, serum deposition tables and plasma archive member indices.",
+    "mapping": "claim_to_code.json",
+    "matched_claim_groups": 39,
+    "review_status": "PASS",
+    "original_repository": {
+      "status": "BLOCKED",
+      "reason": "No identifiable CoTAM release found under the exact title or method name. The supplied materials defer release. No frozen feature matrices, original seeds or training scripts accompanied the PDF."
+    },
+    "issues": [
+      {
+        "location": "§§2.1, 4.1–4.2, S4–S5",
+        "finding": "1489 enrolled is distinct from the analyzable count. I and II have 95 disease labels, III has 50 stated phenotype labels, and only 693 of IV have COPD. These imply at most 838 supervised subjects before further exclusions, 743 with an exacerbation-related label. The remaining IV rows cannot be labelled event-free by assumption."
+      },
+      {
+        "location": "§2.1 lines 81–84 and S4",
+        "finding": "Using the printed counts gives a different two-sided pooled proportion test from the text.",
+        "counts": [
+          [
+            26,
+            50
+          ],
+          [
+            219,
+            693
+          ]
+        ],
+        "printed_p": 0.11,
+        "calculated_p": 0.00304589297492592,
+        "status": "FAIL"
+      },
+      {
+        "location": "§4.8 versus T3 and Fig 8",
+        "finding": "Three training arms per held-out cohort yield 4 fits. Single-source ordered pairs yield 12. The 12 printed T3 cells average to 0.821. This arithmetic does not establish the performance of four pooled-source fits."
+      },
+      {
+        "location": "§4.1 lines 292–315 and S9",
+        "finding": "I is called discovery. IV is also used as an internal reference. S9 uses 1344 enrolled. Sample fractions in this code apply to eligible IV rows."
+      },
+      {
+        "location": "S4 versus S10",
+        "finding": "219/693 is about 31.6 percent. S10 labels 29 percent observed. Both the observed denominator and rebalanced settings are preserved separately."
+      },
+      {
+        "location": "T2, §2.3 and S5–S7",
+        "finding": "III and IV are described as blood only. S7 also lists microbial values in IV. Apply S5. Missing panels have no independent taxonomic effects. A sole shared omic gets weight one."
+      },
+      {
+        "location": "T1, S2 and §2.5",
+        "finding": "B5 exceeds B4 on the printed transfer column, although B4 is the prespecified comparator. S2 printed paired directional gains differ from the prose. The code uses paired measurements and reports the best available complete baseline separately."
+      },
+      {
+        "location": "§1, §2.3 and §4.5",
+        "finding": "Theorem 1 is referenced without a theorem statement or proof. No excess-risk guarantee is asserted. Eqs 1–3 and Fig 7 do not specify the scalarization of group steps, full solver or distribution of search parameters."
+      },
+      {
+        "location": "§4.6 and S1",
+        "finding": "No original stability masks or effect estimator provided. Clinical covariates are retained separately from candidate omics. No assertion of taxonomic direction in serum or plasma."
+      },
+      {
+        "location": "§4.1 and S5 against Supplementary Data 2, 24, 29 and 31",
+        "finding": "All WGS aliases matched by BioSample and platform. Only discovery has matched intensities. Validation diagnoses use VC and VH codes with aggregate confirmation only. There is no external participant identifier to prove non-overlap across independent repositories."
+      },
+      {
+        "location": "§4.3 and S6 against the public count sheets",
+        "finding": "Measured genomes are a proxy at a different resolution. No complete mapping to the 612 genus and species variables or the 389 KEGG columns was established. No post-selection counts were forced."
+      },
+      {
+        "location": "§4.1 and S4–S5 against MTBLS9119",
+        "finding": "The sample sheet exposes 30 phenotyped sera, with 15 per class. Six pooled controls were excluded. No external sera were reconstructed."
+      },
+      {
+        "location": "§4.2 against PMC13598146.1 Supplemental Figure S7c",
+        "finding": "A three-year outcome cannot establish the required individual 365-day outcome. The annual experiment remains blocked."
+      }
+    ],
+    "engineering_defaults": "code/cotam/transfer.yaml defaults and space, with method-specific entries in claim_to_code.json. No reconstructed scores are substituted for unavailable study results."
+  },
+  "official_records": {
+    "index": "dataset_urls.txt",
+    "status": "PASS",
+    "scope": "Content checked for each successful official GET. Archive checks cover the named files and study records. The contextual reference contributes no training data.",
+    "cohorts": {
+      "MTBLS9119": {
+        "III": {
+          "blocks": {
+            "E": {
+              "absent": 0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "width": 484
+            }
+          },
+          "endpoint": "frequent",
+          "events": 15,
+          "n": 30,
+          "prevalence": 0.5
+        },
+        "experimental": 30,
+        "frequent": 15,
+        "negative": {
+          "features": 277,
+          "missing": 0,
+          "sha256": "3f43eebf8469dde7a337e5fc2fd5e7e82a61164233968aaedaf121bbc1684819",
+          "zeros": 8
+        },
+        "nonfrequent": 15,
+        "pooled_qc_excluded": 6,
+        "positive": {
+          "features": 207,
+          "missing": 0,
+          "sha256": "6b953c9d8818fab63a0a297514e05f7acfb340a89c2b79ca721ccc06665c1722",
+          "zeros": 44
+        },
+        "total_features": 484
+      },
+      "OMIX011501": {
+        "endpoint": "AECOPD in 3 year",
+        "evidence_sheet": "Supplemental Figure S7c",
+        "reason": "The published outcome spans three years. No annual event inferred.",
+        "required": "Individual 365-day events linked to baselines and follow-up days",
+        "sheets": 60,
+        "status": "BLOCKED"
+      },
+      "PRJNA562766": {
+        "I": {
+          "blocks": {
+            "E": {
+              "absent": 0,
+              "median": 0.06140350877192982,
+              "q1": 0.0,
+              "q3": 0.38596491228070173,
+              "width": 934
+            },
+            "M": {
+              "absent": 0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "width": 1666
+            }
+          },
+          "endpoint": "copd",
+          "events": 28,
+          "n": 57,
+          "prevalence": 0.49122807017543857
+        },
+        "II": {
+          "blocks": {
+            "M": {
+              "absent": 0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "width": 1666
+            }
+          },
+          "endpoint": "copd",
+          "events": 16,
+          "n": 38,
+          "prevalence": 0.42105263157894735
+        },
+        "clinical_coverage": {
+          "complete_seven_covariate_panel": false,
+          "fev1_percent_measured": 56,
+          "ics_measured": 57
+        },
+        "feature_definition": "Genome-size-scaled mapped read proportions. No taxonomic aggregation.",
+        "functional": "Supplementary Data 22 reports enrichment by genome, not participant KEGG counts.",
+        "labels": {
+          "I": "Supplementary Data 2 Type joined through Data 29",
+          "II": "Data 29 VC and VH coding inferred and checked against Data 31 totals"
+        },
+        "matched_wgs": 95
+      },
+      "hmdb_one_to_one": 166,
+      "scope": "Exploratory deposited measurements. No annual event analysis.",
+      "subjects": 125,
+      "unavailable": {
+        "II_E": "No matched faecal metabolite table for the validation arm",
+        "II_III": "No common measured block",
+        "IV": "No verified annual endpoint mapping",
+        "clinical": "Seven linked covariates absent"
+      }
+    },
+    "resources": [
+      {
+        "bytes": 355855,
+        "kind": "study",
+        "line": 1,
+        "sha256": "f4a58b8f9028a9780791479a82d3c16ab9886d388c8d079e6d4e28a00468797b",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 88167,
+        "kind": "sequence",
+        "line": 2,
+        "sha256": "cc9f3fe0c5dd43e3ea415c115968240fa46c0d10cb62536b8aba5564e26acd42",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 22082,
+        "kind": "run_table",
+        "line": 3,
+        "sha256": "d2f274ffd0828213bf279f4ce16f6d2f9cd49870afdb7dcd65a84193dd1c3c9a",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 22906,
+        "kind": "metadata",
+        "line": 4,
+        "sha256": "51b9249d8295c2b90355a4833332e8c2d1471aec2848b674e891575b0d5226df",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 1234,
+        "kind": "directory",
+        "line": 5,
+        "sha256": "cbb1a1f78761306c6dc3e51e0472e5a9810fa0b3e0c33ff157f8445de16bc5c9",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 12058,
+        "kind": "phenotype",
+        "line": 6,
+        "sha256": "92f05a7ee0f1406f47f8d74131b5b96ae84e36066844063760e0bfcd5b2a5f13",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 30383,
+        "kind": "assay",
+        "line": 7,
+        "sha256": "ee34de24da0446419e9693276f09d94b8f27567f174cae69766f01c75fbf2afb",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 30383,
+        "kind": "assay",
+        "line": 8,
+        "sha256": "f21acad4fe89e190c1886a00360baa74659efdbc324727dcb8f9380a6e331c51",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 194305,
+        "kind": "chemistry",
+        "line": 9,
+        "sha256": "3f43eebf8469dde7a337e5fc2fd5e7e82a61164233968aaedaf121bbc1684819",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 136398,
+        "kind": "chemistry",
+        "line": 10,
+        "sha256": "6b953c9d8818fab63a0a297514e05f7acfb340a89c2b79ca721ccc06665c1722",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 16692,
+        "kind": "plasma",
+        "line": 11,
+        "sha256": "9a52e5cbaa742ea542eb09ca449da99a39426e87e94320ae73cb5892e72f843f",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 35038,
+        "kind": "reference",
+        "line": 12,
+        "sha256": "6780e4c28cfdba630b6d236aa63045b158a0947ea43940b272489049a585e6a8",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 1809355,
+        "kind": "workbook",
+        "line": 13,
+        "sha256": "2cf175f106b8835a22c1e2479e7fa14b2b7960275936c16853951b993b13adcd",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 3006917,
+        "kind": "workbook",
+        "line": 14,
+        "sha256": "13800198f83886c0ff8b261311b1cfc787c97e23a36a924dc08a71646e5fcae3",
+        "status": "PASS",
+        "http": 200
+      },
+      {
+        "bytes": 360249,
+        "kind": "workbook",
+        "line": 15,
+        "sha256": "f8a54e5aab6d6f8ccceb8163899be62bb372bfcd58e72d5b146fd2db07b8c0c3",
+        "status": "PASS",
+        "http": 200
+      }
+    ],
+    "sequencing": {
+      "bases": {
+        "Illumina NovaSeq 6000": 220920358072,
+        "NextSeq 500": 114961158806
+      },
+      "excluded": {
+        "AMPLICON": 57
+      },
+      "reads": {
+        "Illumina NovaSeq 6000": 821019270,
+        "NextSeq 500": 394846477
+      },
+      "runs": 152,
+      "shotgun": {
+        "Illumina NovaSeq 6000": 38,
+        "NextSeq 500": 57
+      }
+    },
+    "tables_fetch": {
+      "status": "PASS",
+      "lines": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15
+      ],
+      "run_table_sha256": "553ba8ef7ce1a209b12ab10f3c8d2c8685d2e5b81b4f295aa511d65c4072f6bb",
+      "detail": "Separate collection with --tables --fetch. ENA row order differed. The sorted lines, cohort outputs and all other requested file hashes agreed."
+    },
+    "plasma_inspection": {
+      "scope": "Complete ZIP directory from a partial response, plus the member list of the full RAR. No spectral signal extraction. Counts describe files and directories, not participant totals.",
+      "OMIX011501-01.zip": {
+        "directories": 951,
+        "extensions": {
+          ".cdf": 35700
+        },
+        "members": 35700,
+        "non_spectral_members": 0
+      },
+      "OMIX011501-02.rar": {
+        "directories": 1,
+        "extensions": {
+          ".mzml": 435
+        },
+        "members": 435,
+        "non_spectral_members": 0
+      },
+      "endpoint": "AECOPD in 3 year",
+      "evidence_sheet": "Supplemental Figure S7c",
+      "reason": "The published outcome spans three years. No annual event inferred.",
+      "required": "Individual 365-day events linked to baselines and follow-up days",
+      "sheets": 60,
+      "status": "BLOCKED"
+    }
+  },
+  "verification_design": "First reconcile manuscript sections, source tables and code. Then compare the loaded arrays against a separate workbook join, reconstruct splits and metrics, replay external tree ensembles and check fitted records against the numerical specification. The two public runs use reduced training budgets.",
+  "checks": [
+    {
+      "check": "Analysis package comparison",
+      "status": "PASS",
+      "detail": "Compared all analysis files with the recorded run. Only two local bootstrap array identifiers changed. Syntax trees agree after normalizing those names. The original measures and their source hashes are retained.",
+      "original_sha256": "5f0cd5ebcb0ef81d15fa12e2f7bc4071c2c078f3d4dcaeb1d59f3d8c4b19832b",
+      "current_sha256": "d21bdc7924b17278485b55bff9df58457f6f41ee39a25034a557dc259d826c24"
+    },
+    {
+      "check": "Analysis record consistency",
+      "status": "PASS",
+      "detail": "Reconciled recorded fold and method counts, update totals, reload errors and loss histories against the stored public transfer replays. No additional model fit."
+    },
+    {
+      "check": "Source compilation and Ruff",
+      "status": "PASS",
+      "python_files": 35
+    },
+    {
+      "check": "Manuscript mapping and retained audit references",
+      "status": "PASS",
+      "groups": 39
+    },
+    {
+      "check": "Overlapping blocks of eight substantive lines",
+      "status": "PASS",
+      "duplicates": 0
+    }
+  ],
+  "execution": [
+    {
+      "check": "Input crosswalk, labels and observed cells",
+      "status": "PASS",
+      "detail": {
+        "wgs": 95,
+        "subjects": {
+          "I": 57,
+          "II": 38,
+          "III": 30
+        },
+        "positives": {
+          "I": 28,
+          "II": 16,
+          "III": 15
+        },
+        "linked_metabolites": 166,
+        "missing_faecal_cells": 12001,
+        "compared_cells": 226028
+      }
+    },
+    {
+      "check": "Annual eligibility in IV",
+      "status": "BLOCKED",
+      "detail": "The longer outcome window and spectral indices do not supply event_365 linked to followup_days."
+    },
+    {
+      "check": "Full pairing in II",
+      "status": "BLOCKED",
+      "detail": "The validation arm contributes genome measurements only."
+    },
+    {
+      "check": "Complete cohort III input",
+      "status": "BLOCKED",
+      "detail": "Public serum table supports 30 of 50 claimed observations. Sample count, class proportions and clinical coverage cannot be equated with S4."
+    },
+    {
+      "check": "Full covariates, taxonomy and functional panel",
+      "status": "BLOCKED",
+      "detail": "No linked complete set. No blank modality was filled from another cohort."
+    },
+    {
+      "check": "Measured subset, three internal series and four ordered transfers",
+      "status": "PASS",
+      "detail": "Fold receipts, stratified outcomes, independent AUROC, average precision and Brier values were checked for both runs. The cross-phenotype comparisons have different source and target labels."
+    },
+    {
+      "check": "Forward margins, logistic loss, autograd backward, parameter update, save and restore",
+      "status": "PASS",
+      "detail": {
+        "evaluated": 26,
+        "updated": 20,
+        "constant": 6,
+        "scope": "Final CoTAM and no_stability ensembles. B4 uses a separate baseline training path. Constant fits did not add any trees."
+      }
+    },
+    {
+      "check": "Fold resume and exports",
+      "status": "PASS",
+      "detail": {
+        "plots": 32,
+        "tables": 20,
+        "detail": "Validated stored records again after resume. Figure files passed PNG verification."
+      }
+    },
+    {
+      "check": "Three-arm public analysis at the full stated tuning and stability budget",
+      "status": "NOT_RUN",
+      "detail": "Both measured public analyses used reduced budgets. The earlier serum-only check is separate."
+    },
+    {
+      "check": "Actual study-level transfer, main tables, cross-cohort gains and effect sizes",
+      "status": "BLOCKED",
+      "detail": "Missing fully joined outcome tables, original feature mapping, complete 50-subject serum data, paired validation measurements and frozen splits. No clinical performance claim verified."
+    },
+    {
+      "check": "B13 and foundation replacement",
+      "status": "BLOCKED",
+      "detail": "The foundation comparator requires separately licensed compatible TabPFN v2 weights."
+    },
+    {
+      "check": "Auxiliary reference cohorts",
+      "status": "NOT_RUN",
+      "detail": "Public reference subset definitions unavailable."
+    },
+    {
+      "check": "Exact accelerator profile, duration and memory equivalence",
+      "status": "NOT_RUN",
+      "detail": "CPU checks only. Hardware model and original launch settings absent."
+    },
+    {
+      "check": "Container build",
+      "status": "NOT_RUN",
+      "detail": "The image build is outside the recorded cohort analyses."
+    }
+  ],
+  "public_validation": {
+    "scope": "Engineering checks only. Fold metrics summarize the deposited subsets and reduced training settings. They do not represent the paper estimates. Endpoints are separate. The two runs use the same measured data, with the standard-range run using a fresh collection.",
+    "pilot": {
+      "status": "PASS",
+      "workers": 2,
+      "spec": {
+        "data": "0245b43a8924a8ca301c3718adb852f92cdbabb5ef1492cf3eb9cca9739691ce",
+        "experiment": "public",
+        "implementation": "e483dfff3a899b2f79bdef6be4cea9474be687f9f99b195077adf44925035b4a",
+        "protocol": {
+          "defaults": {
+            "anneal_patience": 2,
+            "attention_heads": 4,
+            "batch": 32,
+            "decay": 0.7,
+            "dropout": 0.15,
+            "epochs": 30,
+            "foundation_weights": null,
+            "imputation_draws": 5,
+            "inner": 2,
+            "interaction_limit": 25,
+            "iterations": 2000,
+            "max_proposals": 2,
+            "minimum_gamma": 0.01,
+            "neighbors": 5,
+            "neural_rate": 0.001,
+            "outer": 3,
+            "seed": 319,
+            "step_size": 1.0,
+            "threads": 1,
+            "threshold_step": 0.01,
+            "tilt": 0.25,
+            "tolerance": 1e-07,
+            "width": 32,
+            "zero_fraction": 0.5
+          },
+          "paper": {
+            "bins": 10,
+            "bootstrap": 2000,
+            "followup": 365,
+            "fraction": 0.8,
+            "improvement": 0.02,
+            "keep": 0.7,
+            "lower": 0.05,
+            "noise": [
+              0.05,
+              0.1
+            ],
+            "operating_points": [
+              0.35,
+              0.55
+            ],
+            "parity": 0.035,
+            "permutations": 100,
+            "prevalence": 0.1,
+            "rates": [
+              0.2,
+              0.25,
+              0.29,
+              0.35,
+              0.4
+            ],
+            "refits": 4,
+            "sample_sizes": [
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ],
+            "trials": 2,
+            "upper": 0.6
+          },
+          "space": {
+            "bandwidth": [
+              0.05,
+              5.0
+            ],
+            "components": [
+              1,
+              8
+            ],
+            "depth": [
+              2,
+              3
+            ],
+            "eta": [
+              1e-05,
+              0.005
+            ],
+            "gamma": [
+              5.0,
+              20.0
+            ],
+            "lambda_e": [
+              1e-06,
+              0.001
+            ],
+            "lambda_m": [
+              1e-06,
+              0.001
+            ],
+            "leaf": [
+              2,
+              3
+            ],
+            "rate": [
+              0.03,
+              0.2
+            ],
+            "regularization": [
+              0.01,
+              20.0
+            ],
+            "temperature": [
+              0.5,
+              100.0
+            ],
+            "trees": [
+              6,
+              10
+            ]
+          }
+        }
+      },
+      "methods": {
+        "B4": 13,
+        "cotam": 13,
+        "no_stability": 13
+      },
+      "saved_and_reloaded": 26,
+      "fits_with_updates": 17,
+      "intercept_only": [
+        "compounds.III_to_I.0.cotam",
+        "compounds.I_to_III.0.cotam",
+        "genomes.II_to_I.0.cotam",
+        "genomes.I_to_II.0.cotam",
+        "within_I.I_to_I.0.cotam",
+        "within_I.I_to_I.1.cotam",
+        "within_I.I_to_I.2.cotam",
+        "within_II.II_to_II.1.cotam",
+        "within_II.II_to_II.2.cotam"
+      ],
+      "independent_checks": {
+        "status": "PASS",
+        "crosswalk": {
+          "wgs": 95,
+          "subjects": {
+            "I": 57,
+            "II": 38,
+            "III": 30
+          },
+          "positives": {
+            "I": 28,
+            "II": 16,
+            "III": 15
+          },
+          "linked_metabolites": 166,
+          "missing_faecal_cells": 12001,
+          "compared_cells": 226028
+        },
+        "folds": 39,
+        "max_metric_error": 1.1102230246251565e-16,
+        "transfer_replay": [
+          {
+            "direction": "I_to_II",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "cotam",
+            "trees": 0,
+            "retained": 0,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.6929932791588755,
+            "max_loss_error": 1.1102230246251565e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "I_to_II",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "no_stability",
+            "trees": 9,
+            "retained": 1666,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.5590594497947917,
+            "max_loss_error": 1.1102230246251565e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "II_to_I",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "cotam",
+            "trees": 0,
+            "retained": 0,
+            "first_loss": 0.6806294878916634,
+            "final_loss": 0.6806294878916634,
+            "max_loss_error": 2.220446049250313e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "II_to_I",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "no_stability",
+            "trees": 9,
+            "retained": 1666,
+            "first_loss": 0.6806294878916634,
+            "final_loss": 0.480615192623906,
+            "max_loss_error": 3.3306690738754696e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "I_to_III",
+            "design": "compounds",
+            "shared": 165,
+            "method": "cotam",
+            "trees": 0,
+            "retained": 0,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.6929932791588755,
+            "max_loss_error": 1.1102230246251565e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "I_to_III",
+            "design": "compounds",
+            "shared": 165,
+            "method": "no_stability",
+            "trees": 9,
+            "retained": 165,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.6060672117247238,
+            "max_loss_error": 1.1102230246251565e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "III_to_I",
+            "design": "compounds",
+            "shared": 165,
+            "method": "cotam",
+            "trees": 0,
+            "retained": 0,
+            "first_loss": 0.6931471805599453,
+            "final_loss": 0.6931471805599453,
+            "max_loss_error": 3.3306690738754696e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "III_to_I",
+            "design": "compounds",
+            "shared": 165,
+            "method": "no_stability",
+            "trees": 8,
+            "retained": 165,
+            "first_loss": 0.6931471805599453,
+            "final_loss": 0.5646975264017835,
+            "max_loss_error": 3.3306690738754696e-16,
+            "max_probability_error": 0.0
+          }
+        ],
+        "implementation_sha256": "e483dfff3a899b2f79bdef6be4cea9474be687f9f99b195077adf44925035b4a"
+      },
+      "record_review": {
+        "status": "PASS",
+        "series": [
+          {
+            "series": "public.within_I",
+            "checked": 9,
+            "blocked": 0
+          },
+          {
+            "series": "public.within_II",
+            "checked": 9,
+            "blocked": 0
+          },
+          {
+            "series": "public.within_III",
+            "checked": 9,
+            "blocked": 0
+          },
+          {
+            "series": "public.genomes",
+            "checked": 6,
+            "blocked": 0
+          },
+          {
+            "series": "public.compounds",
+            "checked": 6,
+            "blocked": 0
+          }
+        ],
+        "tables": 20
+      }
+    },
+    "standard_search_ranges": {
+      "status": "PASS",
+      "workers": 3,
+      "spec": {
+        "data": "0245b43a8924a8ca301c3718adb852f92cdbabb5ef1492cf3eb9cca9739691ce",
+        "experiment": "public",
+        "implementation": "5f0cd5ebcb0ef81d15fa12e2f7bc4071c2c078f3d4dcaeb1d59f3d8c4b19832b",
+        "protocol": {
+          "defaults": {
+            "anneal_patience": 2,
+            "attention_heads": 4,
+            "batch": 32,
+            "decay": 0.7,
+            "dropout": 0.15,
+            "epochs": 30,
+            "foundation_weights": null,
+            "imputation_draws": 5,
+            "inner": 2,
+            "interaction_limit": 25,
+            "iterations": 2000,
+            "max_proposals": 2,
+            "minimum_gamma": 0.01,
+            "neighbors": 5,
+            "neural_rate": 0.001,
+            "outer": 3,
+            "seed": 319,
+            "step_size": 1.0,
+            "threads": 1,
+            "threshold_step": 0.01,
+            "tilt": 0.25,
+            "tolerance": 1e-07,
+            "width": 32,
+            "zero_fraction": 0.5
+          },
+          "paper": {
+            "bins": 10,
+            "bootstrap": 2000,
+            "followup": 365,
+            "fraction": 0.8,
+            "improvement": 0.02,
+            "keep": 0.7,
+            "lower": 0.05,
+            "noise": [
+              0.05,
+              0.1
+            ],
+            "operating_points": [
+              0.35,
+              0.55
+            ],
+            "parity": 0.035,
+            "permutations": 100,
+            "prevalence": 0.1,
+            "rates": [
+              0.2,
+              0.25,
+              0.29,
+              0.35,
+              0.4
+            ],
+            "refits": 10,
+            "sample_sizes": [
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ],
+            "trials": 4,
+            "upper": 0.6
+          },
+          "space": {
+            "bandwidth": [
+              0.05,
+              5.0
+            ],
+            "components": [
+              1,
+              8
+            ],
+            "depth": [
+              2,
+              5
+            ],
+            "eta": [
+              1e-05,
+              0.005
+            ],
+            "gamma": [
+              1.0,
+              40.0
+            ],
+            "lambda_e": [
+              1e-06,
+              0.001
+            ],
+            "lambda_m": [
+              1e-06,
+              0.001
+            ],
+            "leaf": [
+              2,
+              10
+            ],
+            "rate": [
+              0.03,
+              0.2
+            ],
+            "regularization": [
+              0.01,
+              20.0
+            ],
+            "temperature": [
+              0.5,
+              100.0
+            ],
+            "trees": [
+              32,
+              160
+            ]
+          }
+        }
+      },
+      "methods": {
+        "B4": 13,
+        "cotam": 13,
+        "no_stability": 13
+      },
+      "saved_and_reloaded": 26,
+      "fits_with_updates": 20,
+      "intercept_only": [
+        "within_I.I_to_I.1.cotam",
+        "within_I.I_to_I.2.cotam",
+        "within_II.II_to_II.0.cotam",
+        "within_II.II_to_II.1.cotam",
+        "within_III.III_to_III.1.cotam",
+        "within_III.III_to_III.2.cotam"
+      ],
+      "independent_checks": {
+        "status": "PASS",
+        "crosswalk": {
+          "wgs": 95,
+          "subjects": {
+            "I": 57,
+            "II": 38,
+            "III": 30
+          },
+          "positives": {
+            "I": 28,
+            "II": 16,
+            "III": 15
+          },
+          "linked_metabolites": 166,
+          "missing_faecal_cells": 12001,
+          "compared_cells": 226028
+        },
+        "folds": 39,
+        "max_metric_error": 2.220446049250313e-16,
+        "transfer_replay": [
+          {
+            "direction": "I_to_II",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "cotam",
+            "trees": 101,
+            "retained": 3,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.3036510350386947,
+            "max_loss_error": 1.1102230246251565e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "I_to_II",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "no_stability",
+            "trees": 101,
+            "retained": 1666,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.25442754671606277,
+            "max_loss_error": 2.220446049250313e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "II_to_I",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "cotam",
+            "trees": 102,
+            "retained": 1,
+            "first_loss": 0.6806294878916634,
+            "final_loss": 0.4173466737490202,
+            "max_loss_error": 3.3306690738754696e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "II_to_I",
+            "design": "genomes",
+            "shared": 1666,
+            "method": "no_stability",
+            "trees": 102,
+            "retained": 1666,
+            "first_loss": 0.6806294878916634,
+            "final_loss": 0.17096510655747044,
+            "max_loss_error": 2.220446049250313e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "I_to_III",
+            "design": "compounds",
+            "shared": 165,
+            "method": "cotam",
+            "trees": 101,
+            "retained": 8,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.2945426580250655,
+            "max_loss_error": 1.1102230246251565e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "I_to_III",
+            "design": "compounds",
+            "shared": 165,
+            "method": "no_stability",
+            "trees": 101,
+            "retained": 165,
+            "first_loss": 0.6929932791588755,
+            "final_loss": 0.2937545952195728,
+            "max_loss_error": 2.220446049250313e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "III_to_I",
+            "design": "compounds",
+            "shared": 165,
+            "method": "cotam",
+            "trees": 102,
+            "retained": 4,
+            "first_loss": 0.6931471805599453,
+            "final_loss": 0.24897716731570238,
+            "max_loss_error": 3.3306690738754696e-16,
+            "max_probability_error": 0.0
+          },
+          {
+            "direction": "III_to_I",
+            "design": "compounds",
+            "shared": 165,
+            "method": "no_stability",
+            "trees": 102,
+            "retained": 165,
+            "first_loss": 0.6931471805599453,
+            "final_loss": 0.21454438549334595,
+            "max_loss_error": 3.3306690738754696e-16,
+            "max_probability_error": 0.0
+          }
+        ],
+        "implementation_sha256": "5f0cd5ebcb0ef81d15fa12e2f7bc4071c2c078f3d4dcaeb1d59f3d8c4b19832b"
+      },
+      "record_review": {
+        "status": "PASS",
+        "series": [
+          {
+            "series": "public.within_I",
+            "checked": 9,
+            "blocked": 0
+          },
+          {
+            "series": "public.within_II",
+            "checked": 9,
+            "blocked": 0
+          },
+          {
+            "series": "public.within_III",
+            "checked": 9,
+            "blocked": 0
+          },
+          {
+            "series": "public.genomes",
+            "checked": 6,
+            "blocked": 0
+          },
+          {
+            "series": "public.compounds",
+            "checked": 6,
+            "blocked": 0
+          }
+        ],
+        "tables": 20
+      },
+      "folds": [
+        {
+          "fold": "compounds.III_to_I.0",
+          "method": "B4",
+          "source_n": 30,
+          "target_n": 57,
+          "target": "copd",
+          "auroc": 0.3706896551724138,
+          "auprc": 0.5039634646682397,
+          "brier": 0.3578674291075828
+        },
+        {
+          "fold": "compounds.III_to_I.0",
+          "method": "cotam",
+          "source_n": 30,
+          "target_n": 57,
+          "target": "copd",
+          "auroc": 0.4513546798029556,
+          "auprc": 0.4934699225472785,
+          "brier": 0.32096412429332966,
+          "retained": 4,
+          "updates": 102,
+          "reload_max_error": 0.0,
+          "first_loss": 0.693147180559945,
+          "final_loss": 0.24897716731570235,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "compounds.III_to_I.0",
+          "method": "no_stability",
+          "source_n": 30,
+          "target_n": 57,
+          "target": "copd",
+          "auroc": 0.46798029556650245,
+          "auprc": 0.5402426165192928,
+          "brier": 0.30207091717755963,
+          "retained": 165,
+          "updates": 102,
+          "reload_max_error": 0.0,
+          "first_loss": 0.693147180559945,
+          "final_loss": 0.21454438549334595,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "compounds.I_to_III.0",
+          "method": "B4",
+          "source_n": 57,
+          "target_n": 30,
+          "target": "frequent",
+          "auroc": 0.40888888888888886,
+          "auprc": 0.4556124794745484,
+          "brier": 0.34081512938551195
+        },
+        {
+          "fold": "compounds.I_to_III.0",
+          "method": "cotam",
+          "source_n": 57,
+          "target_n": 30,
+          "target": "frequent",
+          "auroc": 0.29777777777777775,
+          "auprc": 0.40326356554426734,
+          "brier": 0.33982878933783633,
+          "retained": 8,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6929932791588754,
+          "final_loss": 0.2945426580250655,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "compounds.I_to_III.0",
+          "method": "no_stability",
+          "source_n": 57,
+          "target_n": 30,
+          "target": "frequent",
+          "auroc": 0.2577777777777778,
+          "auprc": 0.42479249108934264,
+          "brier": 0.332744026326415,
+          "retained": 165,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6929932791588754,
+          "final_loss": 0.2937545952195728,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "genomes.II_to_I.0",
+          "method": "B4",
+          "source_n": 38,
+          "target_n": 57,
+          "target": "copd",
+          "auroc": 0.8830049261083744,
+          "auprc": 0.9058724861141059,
+          "brier": 0.14438155165891628
+        },
+        {
+          "fold": "genomes.II_to_I.0",
+          "method": "cotam",
+          "source_n": 38,
+          "target_n": 57,
+          "target": "copd",
+          "auroc": 0.8312807881773399,
+          "auprc": 0.8184354301797117,
+          "brier": 0.1710443734907088,
+          "retained": 1,
+          "updates": 102,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6806294878916632,
+          "final_loss": 0.4173466737490202,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "genomes.II_to_I.0",
+          "method": "no_stability",
+          "source_n": 38,
+          "target_n": 57,
+          "target": "copd",
+          "auroc": 0.9261083743842364,
+          "auprc": 0.9445838262841368,
+          "brier": 0.13537666188104902,
+          "retained": 1666,
+          "updates": 102,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6806294878916632,
+          "final_loss": 0.1709651065574704,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "genomes.I_to_II.0",
+          "method": "B4",
+          "source_n": 57,
+          "target_n": 38,
+          "target": "copd",
+          "auroc": 0.8920454545454545,
+          "auprc": 0.8456852905866064,
+          "brier": 0.13697704414446332
+        },
+        {
+          "fold": "genomes.I_to_II.0",
+          "method": "cotam",
+          "source_n": 57,
+          "target_n": 38,
+          "target": "copd",
+          "auroc": 0.7826704545454545,
+          "auprc": 0.7008113822452058,
+          "brier": 0.210511563273852,
+          "retained": 3,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6929932791588754,
+          "final_loss": 0.3036510350386947,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "genomes.I_to_II.0",
+          "method": "no_stability",
+          "source_n": 57,
+          "target_n": 38,
+          "target": "copd",
+          "auroc": 0.78125,
+          "auprc": 0.7233660951836562,
+          "brier": 0.20310793509343417,
+          "retained": 1666,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6929932791588754,
+          "final_loss": 0.25442754671606277,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_I.I_to_I.0",
+          "method": "B4",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.7777777777777778,
+          "auprc": 0.8249879205761559,
+          "brier": 0.21752009249903417
+        },
+        {
+          "fold": "within_I.I_to_I.0",
+          "method": "cotam",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.5611111111111111,
+          "auprc": 0.6053801169590642,
+          "brier": 0.3194278525393428,
+          "retained": 2,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6917614988524179,
+          "final_loss": 0.3008157850274755,
+          "weights": {
+            "E": 1.0,
+            "M": 0.0
+          }
+        },
+        {
+          "fold": "within_I.I_to_I.0",
+          "method": "no_stability",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.6277777777777778,
+          "auprc": 0.7422365573023467,
+          "brier": 0.25031200054432395,
+          "retained": 2554,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6917614988524179,
+          "final_loss": 0.2482078228475291,
+          "weights": {
+            "E": 1.0,
+            "M": 0.0
+          }
+        },
+        {
+          "fold": "within_I.I_to_I.1",
+          "method": "B4",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.8222222222222222,
+          "auprc": 0.7167819834486502,
+          "brier": 0.1514131918585756
+        },
+        {
+          "fold": "within_I.I_to_I.1",
+          "method": "cotam",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.5,
+          "auprc": 0.47368421052631576,
+          "brier": 0.25,
+          "retained": 0,
+          "updates": 0,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599451,
+          "final_loss": 0.6931471805599451,
+          "weights": {
+            "E": 0.5000000000021148,
+            "M": 0.49999999999788525
+          }
+        },
+        {
+          "fold": "within_I.I_to_I.1",
+          "method": "no_stability",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.7666666666666666,
+          "auprc": 0.812610229276896,
+          "brier": 0.23642783562022288,
+          "retained": 2555,
+          "updates": 127,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599451,
+          "final_loss": 0.14528702620247735,
+          "weights": {
+            "E": 0.5000000000021148,
+            "M": 0.49999999999788525
+          }
+        },
+        {
+          "fold": "within_I.I_to_I.2",
+          "method": "B4",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.8555555555555555,
+          "auprc": 0.8558793058793059,
+          "brier": 0.16798635649904783
+        },
+        {
+          "fold": "within_I.I_to_I.2",
+          "method": "cotam",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.5,
+          "auprc": 0.47368421052631576,
+          "brier": 0.25,
+          "retained": 0,
+          "updates": 0,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599451,
+          "final_loss": 0.6931471805599451,
+          "weights": {
+            "E": 0.5000000000000151,
+            "M": 0.4999999999999849
+          }
+        },
+        {
+          "fold": "within_I.I_to_I.2",
+          "method": "no_stability",
+          "source_n": 38,
+          "target_n": 19,
+          "target": "copd",
+          "auroc": 0.8,
+          "auprc": 0.7761022927689595,
+          "brier": 0.18182666735909797,
+          "retained": 2556,
+          "updates": 156,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599451,
+          "final_loss": 0.3204180027026072,
+          "weights": {
+            "E": 0.5000000000000151,
+            "M": 0.4999999999999849
+          }
+        },
+        {
+          "fold": "within_II.II_to_II.0",
+          "method": "B4",
+          "source_n": 25,
+          "target_n": 13,
+          "target": "copd",
+          "auroc": 0.9285714285714285,
+          "auprc": 0.915079365079365,
+          "brier": 0.25986212398581726
+        },
+        {
+          "fold": "within_II.II_to_II.0",
+          "method": "cotam",
+          "source_n": 25,
+          "target_n": 13,
+          "target": "copd",
+          "auroc": 0.5,
+          "auprc": 0.46153846153846156,
+          "brier": 0.25230769230769234,
+          "retained": 0,
+          "updates": 0,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6730116670092565,
+          "final_loss": 0.6730116670092565,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_II.II_to_II.0",
+          "method": "no_stability",
+          "source_n": 25,
+          "target_n": 13,
+          "target": "copd",
+          "auroc": 0.5,
+          "auprc": 0.5541958041958042,
+          "brier": 0.3045064972640008,
+          "retained": 1666,
+          "updates": 101,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6730116670092565,
+          "final_loss": 0.25318010889159664,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_II.II_to_II.1",
+          "method": "B4",
+          "source_n": 25,
+          "target_n": 13,
+          "target": "copd",
+          "auroc": 0.775,
+          "auprc": 0.6783333333333332,
+          "brier": 0.16720598805259076
+        },
+        {
+          "fold": "within_II.II_to_II.1",
+          "method": "cotam",
+          "source_n": 25,
+          "target_n": 13,
+          "target": "copd",
+          "auroc": 0.5,
+          "auprc": 0.38461538461538464,
+          "brier": 0.23975384615384618,
+          "retained": 0,
+          "updates": 0,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6859298002523729,
+          "final_loss": 0.6859298002523729,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_II.II_to_II.1",
+          "method": "no_stability",
+          "source_n": 25,
+          "target_n": 13,
+          "target": "copd",
+          "auroc": 0.725,
+          "auprc": 0.5726190476190476,
+          "brier": 0.21179612167262657,
+          "retained": 1666,
+          "updates": 102,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6859298002523729,
+          "final_loss": 0.2041024360966647,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_II.II_to_II.2",
+          "method": "B4",
+          "source_n": 26,
+          "target_n": 12,
+          "target": "copd",
+          "auroc": 0.8857142857142857,
+          "auprc": 0.8761904761904762,
+          "brier": 0.1542325969288421
+        },
+        {
+          "fold": "within_II.II_to_II.2",
+          "method": "cotam",
+          "source_n": 26,
+          "target_n": 12,
+          "target": "copd",
+          "auroc": 0.6714285714285714,
+          "auprc": 0.55,
+          "brier": 0.21225713600380558,
+          "retained": 2,
+          "updates": 133,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6812657296632042,
+          "final_loss": 0.28772688566106674,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_II.II_to_II.2",
+          "method": "no_stability",
+          "source_n": 26,
+          "target_n": 12,
+          "target": "copd",
+          "auroc": 0.5142857142857142,
+          "auprc": 0.5055555555555555,
+          "brier": 0.27738413396981104,
+          "retained": 1666,
+          "updates": 133,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6812657296632042,
+          "final_loss": 0.2369289959095646,
+          "weights": {
+            "M": 1.0
+          }
+        },
+        {
+          "fold": "within_III.III_to_III.0",
+          "method": "B4",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.48,
+          "auprc": 0.5444444444444444,
+          "brier": 0.32215618727974854
+        },
+        {
+          "fold": "within_III.III_to_III.0",
+          "method": "cotam",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.48000000000000004,
+          "auprc": 0.5066666666666666,
+          "brier": 0.3401817534119664,
+          "retained": 1,
+          "updates": 74,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599453,
+          "final_loss": 0.26159755392053696,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "within_III.III_to_III.0",
+          "method": "no_stability",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.44,
+          "auprc": 0.5111111111111111,
+          "brier": 0.29541739805358086,
+          "retained": 484,
+          "updates": 74,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599453,
+          "final_loss": 0.20360015031853665,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "within_III.III_to_III.1",
+          "method": "B4",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.6000000000000001,
+          "auprc": 0.6499999999999999,
+          "brier": 0.2828938179787673
+        },
+        {
+          "fold": "within_III.III_to_III.1",
+          "method": "cotam",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.5,
+          "auprc": 0.5,
+          "brier": 0.25,
+          "retained": 0,
+          "updates": 0,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599453,
+          "final_loss": 0.6931471805599453,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "within_III.III_to_III.1",
+          "method": "no_stability",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.6,
+          "auprc": 0.5666666666666667,
+          "brier": 0.3152884320362433,
+          "retained": 484,
+          "updates": 151,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599453,
+          "final_loss": 0.13471199266757095,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "within_III.III_to_III.2",
+          "method": "B4",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.8400000000000001,
+          "auprc": 0.885,
+          "brier": 0.14987944126337732
+        },
+        {
+          "fold": "within_III.III_to_III.2",
+          "method": "cotam",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.5,
+          "auprc": 0.5,
+          "brier": 0.25,
+          "retained": 0,
+          "updates": 0,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599453,
+          "final_loss": 0.6931471805599453,
+          "weights": {
+            "E": 1.0
+          }
+        },
+        {
+          "fold": "within_III.III_to_III.2",
+          "method": "no_stability",
+          "source_n": 20,
+          "target_n": 10,
+          "target": "frequent",
+          "auroc": 0.45999999999999996,
+          "auprc": 0.6,
+          "brier": 0.2749145774088697,
+          "retained": 484,
+          "updates": 133,
+          "reload_max_error": 0.0,
+          "first_loss": 0.6931471805599453,
+          "final_loss": 0.3171447165155306,
+          "weights": {
+            "E": 1.0
+          }
+        }
+      ]
+    }
+  },
+  "repairs": [
+    {
+      "status": "FAIL",
+      "detail": "An initial audit assumed that the reverse genome transfer used validation column order. Identifiers matched but the workbook orders differed."
+    },
+    {
+      "status": "PASS",
+      "detail": "The independent replay follows discovery coordinates in both directions. It verifies original measurements before reindexing and checks the saved columns against the genome and metabolite trees."
+    }
+  ],
+  "previous_revision": {
+    "scope": "Earlier serum-only analysis of MTBLS9119. Implementation hashes and settings correspond to those runs.",
+    "serum_runs": [
+      {
+        "design": "Real serum verification, 3 outer and 2 inner folds, at most 2 alignment proposals, 3 parallel workers, standard tree search ranges.",
+        "independent_replay": {
+          "dimensions": [
+            30,
+            484
+          ],
+          "frequent": 15,
+          "fold_checks": [
+            {
+              "method": "cotam",
+              "fold": 0,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 1,
+              "trees": 90,
+              "start": 0.6931471805599453,
+              "end": 0.2424004551785504,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 4.163336342344337e-17,
+              "stability_refits": 100
+            },
+            {
+              "method": "no_stability",
+              "fold": 0,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 484,
+              "trees": 90,
+              "start": 0.6931471805599453,
+              "end": 0.20557138109600662,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 4.163336342344337e-17,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 0,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0
+            },
+            {
+              "method": "cotam",
+              "fold": 1,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 0,
+              "trees": 0,
+              "start": 0.6931471805599453,
+              "end": 0.6931471805599453,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 0.0,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 4.163336342344337e-17,
+              "stability_refits": 100
+            },
+            {
+              "method": "no_stability",
+              "fold": 1,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 484,
+              "trees": 52,
+              "start": 0.6931471805599453,
+              "end": 0.29406160227785183,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 5.610095721308994e-14,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 1,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0
+            },
+            {
+              "method": "cotam",
+              "fold": 2,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 0,
+              "trees": 0,
+              "start": 0.6931471805599453,
+              "end": 0.6931471805599453,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 0.0,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 2.7755575615628914e-17,
+              "stability_refits": 100
+            },
+            {
+              "method": "no_stability",
+              "fold": 2,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 1.1102230246251565e-16,
+              "selected": 484,
+              "trees": 133,
+              "start": 0.6931471805599453,
+              "end": 0.31714471651553056,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 2.7755575615628914e-17,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 2,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0
+            }
+          ],
+          "input_sha256": {
+            "a_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling.txt": "ee34de24da0446419e9693276f09d94b8f27567f174cae69766f01c75fbf2afb",
+            "a_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling.txt": "f21acad4fe89e190c1886a00360baa74659efdbc324727dcb8f9380a6e331c51",
+            "m_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv": "3f43eebf8469dde7a337e5fc2fd5e7e82a61164233968aaedaf121bbc1684819",
+            "m_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv": "6b953c9d8818fab63a0a297514e05f7acfb340a89c2b79ca721ccc06665c1722",
+            "s_MTBLS9119.txt": "92f05a7ee0f1406f47f8d74131b5b96ae84e36066844063760e0bfcd5b2a5f13"
+          },
+          "implementation_sha256": "f2a49a90465327d900733edfeb74245c1fc123df747c5343b2d142c9b5104c64",
+          "protocol": {
+            "defaults": {
+              "anneal_patience": 2,
+              "attention_heads": 4,
+              "batch": 32,
+              "decay": 0.7,
+              "dropout": 0.15,
+              "epochs": 30,
+              "foundation_weights": null,
+              "imputation_draws": 5,
+              "inner": 2,
+              "interaction_limit": 25,
+              "iterations": 2000,
+              "max_proposals": 2,
+              "minimum_gamma": 0.01,
+              "neighbors": 5,
+              "neural_rate": 0.001,
+              "outer": 3,
+              "seed": 319,
+              "step_size": 1.0,
+              "threads": 1,
+              "threshold_step": 0.01,
+              "tilt": 0.25,
+              "tolerance": 1e-07,
+              "width": 32,
+              "zero_fraction": 0.5
+            },
+            "paper": {
+              "bins": 10,
+              "bootstrap": 2000,
+              "followup": 365,
+              "fraction": 0.8,
+              "improvement": 0.02,
+              "keep": 0.7,
+              "lower": 0.05,
+              "noise": [
+                0.05,
+                0.1
+              ],
+              "operating_points": [
+                0.35,
+                0.55
+              ],
+              "parity": 0.035,
+              "permutations": 100,
+              "prevalence": 0.1,
+              "rates": [
+                0.2,
+                0.25,
+                0.29,
+                0.35,
+                0.4
+              ],
+              "refits": 100,
+              "sample_sizes": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "trials": 200,
+              "upper": 0.6
+            },
+            "space": {
+              "bandwidth": [
+                0.05,
+                5.0
+              ],
+              "components": [
+                1,
+                8
+              ],
+              "depth": [
+                2,
+                5
+              ],
+              "eta": [
+                1e-05,
+                0.005
+              ],
+              "gamma": [
+                1.0,
+                40.0
+              ],
+              "lambda_e": [
+                1e-06,
+                0.001
+              ],
+              "lambda_m": [
+                1e-06,
+                0.001
+              ],
+              "leaf": [
+                2,
+                10
+              ],
+              "rate": [
+                0.03,
+                0.2
+              ],
+              "regularization": [
+                0.01,
+                20.0
+              ],
+              "temperature": [
+                0.5,
+                100.0
+              ],
+              "trees": [
+                32,
+                160
+              ]
+            }
+          },
+          "status": "PASS"
+        },
+        "consistency": {
+          "status": "PASS",
+          "series": [
+            {
+              "series": "serum.serum",
+              "checked": 9,
+              "blocked": 0
+            }
+          ],
+          "tables": 20
+        },
+        "observed_macro": [
+          {
+            "method": "cotam",
+            "folds": 3,
+            "auroc": 0.5466666666666667,
+            "auroc_low": 0.4266666666666667,
+            "auroc_high": 0.6533333333333333,
+            "auprc": 0.5733333333333334,
+            "brier": 0.2808630643454398
+          },
+          {
+            "method": "no_stability",
+            "folds": 3,
+            "auroc": 0.47333333333333333,
+            "auroc_low": 0.28,
+            "auroc_high": 0.6733333333333335,
+            "auprc": 0.5414814814814815,
+            "brier": 0.29625716478994407
+          },
+          {
+            "method": "B3",
+            "folds": 3,
+            "auroc": 0.6733333333333335,
+            "auroc_low": 0.48,
+            "auroc_high": 0.8601666666666657,
+            "auprc": 0.713148148148148,
+            "brier": 0.24221469148087738
+          }
+        ]
+      },
+      {
+        "design": "Real serum verification, restricted 4 to 6 tree search and 2 alignment proposals. All three stability-filtered fits were intercept only.",
+        "independent_replay": {
+          "dimensions": [
+            30,
+            484
+          ],
+          "frequent": 15,
+          "fold_checks": [
+            {
+              "method": "cotam",
+              "fold": 0,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 0,
+              "trees": 0,
+              "start": 0.6931471805599453,
+              "end": 0.6931471805599453,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 0.0,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 4.475586568020162e-15,
+              "stability_refits": 100
+            },
+            {
+              "method": "no_stability",
+              "fold": 0,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 5.551115123125783e-17,
+              "selected": 484,
+              "trees": 6,
+              "start": 0.6931471805599453,
+              "end": 0.4933368889173007,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 1.1102230246251565e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 1.8976778828894147e-09,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 0,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0
+            },
+            {
+              "method": "cotam",
+              "fold": 1,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 0,
+              "trees": 0,
+              "start": 0.6931471805599453,
+              "end": 0.6931471805599453,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 0.0,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 3.3306690738754696e-16,
+              "stability_refits": 100
+            },
+            {
+              "method": "no_stability",
+              "fold": 1,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 484,
+              "trees": 6,
+              "start": 0.6931471805599453,
+              "end": 0.47568701767990185,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 1.1102230246251565e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 4.516324737802169e-09,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 1,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 1.1102230246251565e-16
+            },
+            {
+              "method": "cotam",
+              "fold": 2,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 0,
+              "trees": 0,
+              "start": 0.6931471805599453,
+              "end": 0.6931471805599453,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 0.0,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 6.938893903907228e-18,
+              "stability_refits": 100
+            },
+            {
+              "method": "no_stability",
+              "fold": 2,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 1.1102230246251565e-16,
+              "selected": 484,
+              "trees": 4,
+              "start": 0.6931471805599453,
+              "end": 0.5715168053408546,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 6.938893903907228e-18,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 2,
+              "search_trials": 200,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0
+            }
+          ],
+          "input_sha256": {
+            "a_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling.txt": "ee34de24da0446419e9693276f09d94b8f27567f174cae69766f01c75fbf2afb",
+            "a_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling.txt": "f21acad4fe89e190c1886a00360baa74659efdbc324727dcb8f9380a6e331c51",
+            "m_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv": "3f43eebf8469dde7a337e5fc2fd5e7e82a61164233968aaedaf121bbc1684819",
+            "m_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv": "6b953c9d8818fab63a0a297514e05f7acfb340a89c2b79ca721ccc06665c1722",
+            "s_MTBLS9119.txt": "92f05a7ee0f1406f47f8d74131b5b96ae84e36066844063760e0bfcd5b2a5f13"
+          },
+          "implementation_sha256": "663fd8142b229650b4b4698c92418227284839963b2c4571a57bc967c36d17d5",
+          "protocol": {
+            "defaults": {
+              "anneal_patience": 2,
+              "attention_heads": 4,
+              "batch": 32,
+              "decay": 0.7,
+              "dropout": 0.15,
+              "epochs": 30,
+              "foundation_weights": null,
+              "imputation_draws": 5,
+              "inner": 2,
+              "interaction_limit": 25,
+              "iterations": 2000,
+              "max_proposals": 2,
+              "minimum_gamma": 0.01,
+              "neighbors": 5,
+              "neural_rate": 0.001,
+              "outer": 3,
+              "seed": 319,
+              "step_size": 1.0,
+              "threads": 1,
+              "threshold_step": 0.01,
+              "tilt": 0.25,
+              "tolerance": 1e-07,
+              "width": 32,
+              "zero_fraction": 0.5
+            },
+            "paper": {
+              "bins": 10,
+              "bootstrap": 2000,
+              "followup": 365,
+              "fraction": 0.8,
+              "improvement": 0.02,
+              "keep": 0.7,
+              "lower": 0.05,
+              "noise": [
+                0.05,
+                0.1
+              ],
+              "operating_points": [
+                0.35,
+                0.55
+              ],
+              "parity": 0.035,
+              "permutations": 100,
+              "prevalence": 0.1,
+              "rates": [
+                0.2,
+                0.25,
+                0.29,
+                0.35,
+                0.4
+              ],
+              "refits": 100,
+              "sample_sizes": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "trials": 200,
+              "upper": 0.6
+            },
+            "space": {
+              "bandwidth": [
+                0.05,
+                5.0
+              ],
+              "components": [
+                1,
+                8
+              ],
+              "depth": [
+                2,
+                3
+              ],
+              "eta": [
+                1e-05,
+                0.0001
+              ],
+              "gamma": [
+                5.0,
+                20.0
+              ],
+              "lambda_e": [
+                1e-06,
+                0.001
+              ],
+              "lambda_m": [
+                1e-06,
+                0.001
+              ],
+              "leaf": [
+                2,
+                3
+              ],
+              "rate": [
+                0.14,
+                0.19
+              ],
+              "regularization": [
+                0.05,
+                0.2
+              ],
+              "temperature": [
+                0.5,
+                100.0
+              ],
+              "trees": [
+                4,
+                6
+              ]
+            }
+          },
+          "status": "PASS"
+        },
+        "consistency": {
+          "status": "PASS",
+          "series": [
+            {
+              "series": "serum.serum",
+              "checked": 9,
+              "blocked": 0
+            }
+          ],
+          "tables": 18
+        },
+        "observed_macro": [
+          {
+            "method": "cotam",
+            "folds": 3,
+            "auroc": 0.5,
+            "auroc_low": 0.5,
+            "auroc_high": 0.5,
+            "auprc": 0.5,
+            "brier": 0.25
+          },
+          {
+            "method": "no_stability",
+            "folds": 3,
+            "auroc": 0.5933333333333334,
+            "auroc_low": 0.41333333333333333,
+            "auroc_high": 0.7734999999999992,
+            "auprc": 0.5777777777777778,
+            "brier": 0.24710586396421583
+          },
+          {
+            "method": "B3",
+            "folds": 3,
+            "auroc": 0.54,
+            "auroc_low": 0.3333333333333333,
+            "auroc_high": 0.7466666666666666,
+            "auprc": 0.5703174603174603,
+            "brier": 0.27672670515211023
+          }
+        ]
+      },
+      {
+        "design": "Final source snapshot, reduced validation budget for an end-to-end rerun. No manuscript comparisons.",
+        "independent_replay": {
+          "dimensions": [
+            30,
+            484
+          ],
+          "frequent": 15,
+          "fold_checks": [
+            {
+              "method": "cotam",
+              "fold": 0,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 1,
+              "trees": 5,
+              "start": 0.6931471805599453,
+              "end": 0.5500332460775954,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 1.1102230246251565e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 5.4710577457317555e-09,
+              "stability_refits": 4
+            },
+            {
+              "method": "no_stability",
+              "fold": 0,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 484,
+              "trees": 5,
+              "start": 0.6931471805599453,
+              "end": 0.5218513401670258,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 6.106226635438361e-16,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 0,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 1.1102230246251565e-16
+            },
+            {
+              "method": "cotam",
+              "fold": 1,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 0,
+              "trees": 0,
+              "start": 0.6931471805599453,
+              "end": 0.6931471805599453,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 0.0,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 7.008282842946301e-16,
+              "stability_refits": 4
+            },
+            {
+              "method": "no_stability",
+              "fold": 1,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 484,
+              "trees": 6,
+              "start": 0.6931471805599453,
+              "end": 0.48432262328953213,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 1.1102230246251565e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 2.2343238370581275e-15,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 1,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 1.1102230246251565e-16
+            },
+            {
+              "method": "cotam",
+              "fold": 2,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 1.1102230246251565e-16,
+              "selected": 1,
+              "trees": 6,
+              "start": 0.6931471805599453,
+              "end": 0.562451965819295,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 2.220446049250313e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 1.8756507250139443e-08,
+              "stability_refits": 4
+            },
+            {
+              "method": "no_stability",
+              "fold": 2,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0,
+              "selected": 484,
+              "trees": 6,
+              "start": 0.6931471805599453,
+              "end": 0.5079275719035937,
+              "independent_probability_error": 0.0,
+              "independent_loss_error": 1.1102230246251565e-16,
+              "saved_reload_error": 0.0,
+              "marginal_residual": 9.605077203045376e-08,
+              "stability_refits": 0
+            },
+            {
+              "method": "B3",
+              "fold": 2,
+              "search_trials": 2,
+              "train_n": 20,
+              "heldout_n": 10,
+              "metric_max_error": 0.0
+            }
+          ],
+          "input_sha256": {
+            "a_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling.txt": "ee34de24da0446419e9693276f09d94b8f27567f174cae69766f01c75fbf2afb",
+            "a_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling.txt": "f21acad4fe89e190c1886a00360baa74659efdbc324727dcb8f9380a6e331c51",
+            "m_MTBLS9119_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv": "3f43eebf8469dde7a337e5fc2fd5e7e82a61164233968aaedaf121bbc1684819",
+            "m_MTBLS9119_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv": "6b953c9d8818fab63a0a297514e05f7acfb340a89c2b79ca721ccc06665c1722",
+            "s_MTBLS9119.txt": "92f05a7ee0f1406f47f8d74131b5b96ae84e36066844063760e0bfcd5b2a5f13"
+          },
+          "implementation_sha256": "1887120ed45622154282b48543b35b56c1d8de6d0d6b3ddebbc8c7fb3184ad09",
+          "protocol": {
+            "defaults": {
+              "anneal_patience": 2,
+              "attention_heads": 4,
+              "batch": 32,
+              "decay": 0.7,
+              "dropout": 0.15,
+              "epochs": 30,
+              "foundation_weights": null,
+              "imputation_draws": 5,
+              "inner": 2,
+              "interaction_limit": 25,
+              "iterations": 2000,
+              "max_proposals": 2,
+              "minimum_gamma": 0.01,
+              "neighbors": 5,
+              "neural_rate": 0.001,
+              "outer": 3,
+              "seed": 319,
+              "step_size": 1.0,
+              "threads": 1,
+              "threshold_step": 0.01,
+              "tilt": 0.25,
+              "tolerance": 1e-07,
+              "width": 32,
+              "zero_fraction": 0.5
+            },
+            "paper": {
+              "bins": 10,
+              "bootstrap": 128,
+              "followup": 365,
+              "fraction": 0.8,
+              "improvement": 0.02,
+              "keep": 0.7,
+              "lower": 0.05,
+              "noise": [
+                0.05,
+                0.1
+              ],
+              "operating_points": [
+                0.35,
+                0.55
+              ],
+              "parity": 0.035,
+              "permutations": 100,
+              "prevalence": 0.1,
+              "rates": [
+                0.2,
+                0.25,
+                0.29,
+                0.35,
+                0.4
+              ],
+              "refits": 4,
+              "sample_sizes": [
+                0.2,
+                0.4,
+                0.6,
+                0.8,
+                1.0
+              ],
+              "trials": 2,
+              "upper": 0.6
+            },
+            "space": {
+              "bandwidth": [
+                0.05,
+                5.0
+              ],
+              "components": [
+                1,
+                8
+              ],
+              "depth": [
+                2,
+                3
+              ],
+              "eta": [
+                1e-05,
+                0.0001
+              ],
+              "gamma": [
+                5.0,
+                20.0
+              ],
+              "lambda_e": [
+                1e-06,
+                0.001
+              ],
+              "lambda_m": [
+                1e-06,
+                0.001
+              ],
+              "leaf": [
+                2,
+                3
+              ],
+              "rate": [
+                0.14,
+                0.19
+              ],
+              "regularization": [
+                0.05,
+                0.2
+              ],
+              "temperature": [
+                0.5,
+                100.0
+              ],
+              "trees": [
+                4,
+                6
+              ]
+            }
+          },
+          "status": "PASS"
+        },
+        "consistency": {
+          "status": "PASS",
+          "series": [
+            {
+              "series": "serum.serum",
+              "checked": 9,
+              "blocked": 0
+            }
+          ],
+          "tables": 20
+        },
+        "observed_macro": [
+          {
+            "method": "cotam",
+            "folds": 3,
+            "auroc": 0.5866666666666668,
+            "auroc_low": 0.43449999999999994,
+            "auroc_high": 0.7310000000000001,
+            "auprc": 0.5866666666666666,
+            "brier": 0.23845563802031688
+          },
+          {
+            "method": "no_stability",
+            "folds": 3,
+            "auroc": 0.45333333333333337,
+            "auroc_low": 0.27999999999999997,
+            "auroc_high": 0.6376666666666667,
+            "auprc": 0.49444444444444446,
+            "brier": 0.26670967088599884
+          },
+          {
+            "method": "B3",
+            "folds": 3,
+            "auroc": 0.5533333333333332,
+            "auroc_low": 0.36783333333333335,
+            "auroc_high": 0.7321666666666667,
+            "auprc": 0.5955555555555555,
+            "brier": 0.2939997195224095
+          }
+        ]
+      }
+    ],
+    "execution": [
+      {
+        "check": "Forward margins, logistic loss, autograd backward, proximal step and parameter update",
+        "status": "PASS",
+        "detail": "Executed through the actual LightGBM and PyTorch training loop. First standard-range fold retained one feature, made 90 updates and decreased source loss. Two other filtered folds retained no omics, performed zero final tree updates and produced intercept-only scores. All unfiltered folds trained."
+      }
+    ],
+    "repairs": [
+      {
+        "status": "FAIL",
+        "detail": "An initial serum attempt exceeded the transport marginal tolerance. A later steep-cost ablation also exceeded it."
+      },
+      {
+        "status": "PASS",
+        "detail": "Added reduced dual optimization and Newton correction without relaxing the configured tolerance. Real folds and regression cases were rerun."
+      }
+    ]
+  }
+}

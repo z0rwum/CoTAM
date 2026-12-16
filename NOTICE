@@ -1,0 +1,30 @@
+The scientific source is identified by title and document digest in study.json.
+Study depositions and contextual references remain subject to their respective
+terms. Registry addresses are kept in dataset_urls.txt. Access to a public
+record alone does not establish unrestricted redistribution rights.
+
+The repository contains no vendored third-party libraries, study tables or
+pretrained weights. Installed distributions retain their original licences
+and notices. NumPy, SciPy, pandas, scikit-learn, PyTorch, OmegaConf and joblib
+use BSD-family terms. LightGBM, pytorch-tabnet and mypy use MIT terms.
+openpyxl uses the MIT licence and rarfile uses the ISC licence.
+Matplotlib carries its own licence agreement. Optional TabPFN code and
+weights require their own applicable terms.
+
+Source identifiers
+PRJNA562766    10.1038/s41467-020-19701-0
+MTBLS9119      10.3892/mmr.2024.13261
+OMIX011501     10.1038/s41467-026-77040-y
+Context        10.1038/nmeth.4468 and 10.1038/s41522-022-00345-5
+Tree effects   10.1038/s42256-019-0138-9
+TabNet         10.1609/aaai.v35i8.16826
+TabPFN         10.1038/s41586-024-08328-6
+Paired AUC     10.2307/2531595
+Decision curve 10.1177/0272989X06295361
+
+Supplementary materials
+PMC7676259.1   Supplementary Data 2, 4, 24, 29 and 31 and scaled count sheets
+PMC13598146.1  Source data, Supplemental Figure S7c
+These files are fetched separately from the NCBI open access archive.
+The source publications and their supplementary materials retain their
+respective copyrights and attribution requirements.

@@ -1,0 +1,149 @@
+{
+  "title": "Gut Microbiome and Metabolomic Signatures for Machine Learning-Based Prediction of COPD Exacerbation Risk Across Clinical Cohorts",
+  "manuscript_sha256": "ac144d2b4bfbf6929e151d84e51f3d0650579493cf232fe9b400a64ebac152da",
+  "package": [
+    "cotam",
+    "§1 lines 55–59 and Fig 7",
+    "HIGH"
+  ],
+  "supplement": [
+    "Embedded S1–S11, pp 23–26",
+    "HIGH"
+  ],
+  "field": [
+    "Cross-cohort COPD phenotype and exacerbation modelling with paired faecal omics and serum or plasma metabolites",
+    "§§4.1–4.6",
+    "HIGH"
+  ],
+  "stack": [
+    "Python 3.11, NumPy, SciPy, scikit-learn, LightGBM, PyTorch",
+    "§4.10",
+    "HIGH"
+  ],
+  "venue": [
+    "Unconfirmed. Frontiers page furniture conflicts with the document filename.",
+    "pp 2–26",
+    "LOW"
+  ],
+  "sources": [
+    {
+      "arms": [
+        "I",
+        "II"
+      ],
+      "accession": "PRJNA562766",
+      "endpoint": "disease status",
+      "rights": "Public sequence data. No explicit project-specific licence found.",
+      "version": "unversioned",
+      "paper": "§4.1 and S5",
+      "confidence": "Verified WGS membership. Individual II diagnoses inferred from validation codes.",
+      "doi": "10.1038/s41467-020-19701-0",
+      "n_manuscript": [
+        57,
+        38
+      ],
+      "n_public": [
+        57,
+        38
+      ],
+      "workbooks": "PMC7676259.1, supplementary workbooks 5 and 6",
+      "public_inputs": {
+        "I": [
+          "scaled genome reads",
+          "faecal metabolite intensities",
+          "Type"
+        ],
+        "II": [
+          "scaled genome reads",
+          "VC or VH code"
+        ]
+      },
+      "unavailable": [
+        "matched II faecal metabolome",
+        "frozen taxonomy and KEGG abundance",
+        "complete clinical panel"
+      ]
+    },
+    {
+      "arms": [
+        "III"
+      ],
+      "accession": "MTBLS9119",
+      "endpoint": "frequent exacerbator",
+      "rights": "EMBL-EBI Terms of Use",
+      "version": "revision 2, assignment tables v2",
+      "paper": "§4.1 and S5",
+      "confidence": "HIGH for study, incomplete sample coverage",
+      "doi": "10.3892/mmr.2024.13261",
+      "n_manuscript": [
+        50
+      ],
+      "n_public": [
+        30
+      ],
+      "public_inputs": [
+        "experimental samples only",
+        "two assay maps",
+        "two v2 assignment files"
+      ],
+      "unavailable": [
+        "20 additional labeled sera",
+        "complete clinical panel"
+      ]
+    },
+    {
+      "arms": [
+        "IV"
+      ],
+      "accession": "OMIX011501",
+      "endpoint": "12-month event among eligible COPD cases",
+      "rights": "Open access. No specific redistribution licence confirmed.",
+      "version": "release 2026-06-30",
+      "paper": "§4.1 and S5",
+      "confidence": "HIGH for plasma, outcome linkage unconfirmed",
+      "doi": "10.1038/s41467-026-77040-y",
+      "n_manuscript": [
+        1344
+      ],
+      "n_public_annual_eligible": null,
+      "workbooks": "PMC13598146.1, source data workbook 4",
+      "unavailable": [
+        "verified link to a 365-day outcome and sufficient individual follow-up"
+      ],
+      "observed_window": "AECOPD in 3 year in Supplemental Figure S7c"
+    }
+  ],
+  "context_only": [
+    "curatedMetagenomicData, ref 41",
+    "Gut microbiome-metabolome dataset collection, ref 42, DOI 10.1038/s41522-022-00345-5"
+  ],
+  "hardware": [
+    "S11, p26 reports one 16-core node and one unnamed mid-range accelerator, peak 2.4 GB, 1712 s internal and 110 s transfer. VRAM and storage not specified. These are manuscript values.",
+    "HIGH"
+  ],
+  "parameters": [
+    "§§4.2–4.9, Figs 2 and 8, S6 and S8–S11. No original seeds, tree settings, loss family, search ranges, imputation parameters or optimisation schedule supplied.",
+    "HIGH"
+  ],
+  "materials": [
+    "§4.10 and p19 lines 485–487 defer code, frozen features, fitted objects and seeds until publication. No associated CoTAM release identified. No numbered algorithm boxes. No proof of the referenced Theorem 1 is included.",
+    "HIGH"
+  ],
+  "use": "Secondary analysis of de-identified data. Research comparisons only. No causal interpretation or care decisions.",
+  "public_design": "Exploratory, within I, II and III with two separate bidirectional contrasts. No combined event estimate.",
+  "public_analysis": {
+    "working_directory": "code",
+    "runtime": "Python 3.11 and an OpenMP runtime for LightGBM",
+    "commands": [
+      "python -m pip install -r requirements.txt",
+      "python -m cotam.resources ../dataset_urls.txt ../../public-input ../../sources.json --tables --fetch",
+      "python -m cotam.study public --data ../../public-input --out ../../study-work",
+      "python -m cotam.figures ../../study-work/public"
+    ],
+    "input": "Choose a fresh destination for collection. Existing tables can be read directly for subsequent studies.",
+    "configuration": [
+      "cotam/comparisons.yaml",
+      "cotam/transfer.yaml"
+    ]
+  }
+}
